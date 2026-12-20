@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqdxe4ku6a7rx"
-path="res://.godot/imported/praca_bordas.png-4f4524c118516cfe36091831f6ca2f44.ctex"
+uid="uid://cqbviv6dv0gjx"
+path="res://.godot/imported/bordas.png-4088d828974500366ac4cd52380bf457.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/fundos/praca_bordas.png"
-dest_files=["res://.godot/imported/praca_bordas.png-4f4524c118516cfe36091831f6ca2f44.ctex"]
+source_file="res://art/tiles/bordas.png"
+dest_files=["res://.godot/imported/bordas.png-4088d828974500366ac4cd52380bf457.ctex"]
 
 [params]
 

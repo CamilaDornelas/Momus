@@ -11,6 +11,8 @@ extends Room
 
 
 func _on_room_start() -> void:
+	if Game.has_flag("saida_sumiu"):
+		_fechar_saida()
 	if Game.has_flag("prologo"):
 		return
 	Game.set_flag("prologo")
@@ -75,6 +77,7 @@ func _cena_portao() -> void:
 	Audio.play_sfx("susto")
 	await Transition.fade_out(0.15)
 	Game.set_flag("saida_sumiu")
+	_fechar_saida()
 	await get_tree().create_timer(0.6).timeout
 	await Transition.fade_in(0.6)
 	await Dialogue.say([
@@ -87,3 +90,14 @@ func _cena_portao() -> void:
 	await Dialogue.say(["(No canto direito da praça, algo faz clique.)"])
 	Game.set_objective("Encontrar outra saída.")
 	Game.unlock()
+
+
+## Pinta parede por cima da saída (tiles com colisão), fechando a passagem de baixo.
+func _fechar_saida() -> void:
+	var bordas: TileMapLayer = $Bordas
+	for x in range(17, 23):
+		bordas.set_cell(Vector2i(x, 21), 0, Vector2i(2, 0))
+		bordas.set_cell(Vector2i(x, 22), 0, Vector2i(3, 0))
+	if has_node("Sombras"):
+		for x in range(17, 23):
+			$Sombras.set_cell(Vector2i(x, 20), 0, Vector2i(3, 1))
