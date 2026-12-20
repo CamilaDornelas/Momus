@@ -3,7 +3,7 @@ extends Room
 ## 1. Sara está voltando para casa, de noite.
 ## 2. Ao se aproximar, a câmera sobe e mostra o circo inteiro e a placa MOMUS.
 ## 3. Ela entra no fim da fila: a fila anda, as pessoas somem pela entrada,
-##    a Sara caminha até a porta e entra -> Praça (dentro do circo).
+##    a Sara caminha até a porta e entra -> Salão (dentro do circo).
 ## A câmera segue a Sara porque a sala é mais alta que a tela.
 
 @onready var camera: Camera2D = $Camera
@@ -85,7 +85,7 @@ func _cena_fila() -> void:
 	await get_tree().create_timer(0.4).timeout
 	await Dialogue.say(["(A entrada está escura. A música vem lá de dentro.)", "(Por curiosidade, ela entra.)"])
 	Game.unlock()
-	Transition.go("res://scenes/salas/praca.tscn", "inicio")
+	Transition.go("res://scenes/salas/salao.tscn", "inicio")
 
 
 ## Faz a Sara andar sozinha até um ponto (com animação de caminhada).

@@ -1,5 +1,5 @@
 extends Room
-## PRAÇA CENTRAL - PRÓLOGO
+## SALÃO CENTRAL - PRÓLOGO
 ## 1. Sara entra no circo (vindo do Lado de fora).
 ## 2. Ao chegar perto do palco, Momus aparece ("Temos uma nova convidada").
 ## 3. Ela tenta sair: o portão virou parede.
@@ -86,7 +86,7 @@ func _cena_portao() -> void:
 	])
 	await get_tree().create_timer(0.4).timeout
 	Audio.play_sfx("abrir")
-	await Dialogue.say(["(No canto direito da praça, algo faz clique.)"])
+	await Dialogue.say(["(No canto direito do salão, algo faz clique.)"])
 	Game.set_objective("Encontrar outra saída.")
 	Game.unlock()
 

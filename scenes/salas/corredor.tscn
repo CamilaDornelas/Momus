@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bxwhy4tny5im7" path="res://scripts/objetos/interactable.gd" id="3"]
 [ext_resource type="TileSet" path="res://art/tiles/tileset_bordas.tres" id="3_5jyfl"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
-[ext_resource type="TileSet" uid="uid://dbbga4fl03lyi" path="res://art/tiles/tileset_chao_praca.tres" id="6"]
+[ext_resource type="TileSet" uid="uid://dbbga4fl03lyi" path="res://art/tiles/tileset_chao_salao.tres" id="6"]
 [ext_resource type="TileSet" uid="uid://d3rruxdok6rlc" path="res://art/tiles/tileset_tapete_corredor.tres" id="7"]
 [ext_resource type="Texture2D" uid="uid://dckheis5ckwb0" path="res://art/cenario/corredor/parede.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://budi575p517by" path="res://art/cenario/corredor/lamparina.png" id="9"]
@@ -259,13 +259,13 @@ go_to_scene = "res://scenes/salas/sala_bailarina.tscn"
 go_to_spawn = "do_corredor"
 auto_enter = true
 
-[node name="SaidaPraca" type="Area2D" parent="Objetos" unique_id=1246163733]
+[node name="SaidaSalao" type="Area2D" parent="Objetos" unique_id=1246163733]
 position = Vector2(637, 296)
 script = ExtResource("3")
 size = Vector2(6, 48)
 solid = false
 show_placeholder = false
-go_to_scene = "res://scenes/salas/praca.tscn"
+go_to_scene = "res://scenes/salas/salao.tscn"
 go_to_spawn = "do_corredor"
 auto_enter = true
 
@@ -277,7 +277,7 @@ offset = Vector2(0, -23)
 
 [node name="Spawns" type="Node2D" parent="." unique_id=712681347]
 
-[node name="da_praca" type="Marker2D" parent="Spawns" unique_id=415659346]
+[node name="do_salao" type="Marker2D" parent="Spawns" unique_id=415659346]
 position = Vector2(598, 296)
 
 [node name="da_bailarina" type="Marker2D" parent="Spawns" unique_id=696004530]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg23d401u6w4p"
-path="res://.godot/imported/tapete.png-f897bc6e92bff0cbe9f9390868e8d93d.ctex"
+uid="uid://cee8j113o1upk"
+path="res://.godot/imported/quadro_momus.png-52960dca921f27b3f8d85e4d984ddc6d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cenario/praca/tapete.png"
-dest_files=["res://.godot/imported/tapete.png-f897bc6e92bff0cbe9f9390868e8d93d.ctex"]
+source_file="res://art/cenario/salao/quadro_momus.png"
+dest_files=["res://.godot/imported/quadro_momus.png-52960dca921f27b3f8d85e4d984ddc6d.ctex"]
 
 [params]
 

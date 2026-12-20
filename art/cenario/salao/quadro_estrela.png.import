@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bl4adk1wrvvir"
-path="res://.godot/imported/praca.png-61eaf3bb62dac5ad0b586192991ad6d1.ctex"
+uid="uid://u1vor6521n74"
+path="res://.godot/imported/quadro_estrela.png-69fe7fecfa648bd5764e00d9e0a7cc7e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/fundos/praca.png"
-dest_files=["res://.godot/imported/praca.png-61eaf3bb62dac5ad0b586192991ad6d1.ctex"]
+source_file="res://art/cenario/salao/quadro_estrela.png"
+dest_files=["res://.godot/imported/quadro_estrela.png-69fe7fecfa648bd5764e00d9e0a7cc7e.ctex"]
 
 [params]
 

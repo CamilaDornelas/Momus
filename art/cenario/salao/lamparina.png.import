@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cee8j113o1upk"
-path="res://.godot/imported/quadro_momus.png-6a7ed78961710428b274bfe4bbcdfb9f.ctex"
+uid="uid://cpsqetiu1tyoj"
+path="res://.godot/imported/lamparina.png-2a1068ec96cd01ccb00b1c83df8de8fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cenario/praca/quadro_momus.png"
-dest_files=["res://.godot/imported/quadro_momus.png-6a7ed78961710428b274bfe4bbcdfb9f.ctex"]
+source_file="res://art/cenario/salao/lamparina.png"
+dest_files=["res://.godot/imported/lamparina.png-2a1068ec96cd01ccb00b1c83df8de8fe.ctex"]
 
 [params]
 

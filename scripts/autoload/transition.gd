@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## TRANSIÇÃO (autoload "Transition")
 ## Escurece a tela e troca de cena:
-##   Transition.go("res://scenes/salas/corredor.tscn", "da_praca")
+##   Transition.go("res://scenes/salas/corredor.tscn", "do_salao")
 ## O segundo parâmetro é o nome do Marker2D (dentro de "Spawns") onde a Sara aparece.
 
 var _rect: ColorRect

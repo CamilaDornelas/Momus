@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cpsqetiu1tyoj"
-path="res://.godot/imported/lamparina.png-f009f77cc2492539e37b5d7a37aafa31.ctex"
+uid="uid://bl4adk1wrvvir"
+path="res://.godot/imported/salao.png-3767bd363d96bd67b0741d6ebf53eb1c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cenario/praca/lamparina.png"
-dest_files=["res://.godot/imported/lamparina.png-f009f77cc2492539e37b5d7a37aafa31.ctex"]
+source_file="res://art/fundos/salao.png"
+dest_files=["res://.godot/imported/salao.png-3767bd363d96bd67b0741d6ebf53eb1c.ctex"]
 
 [params]
 

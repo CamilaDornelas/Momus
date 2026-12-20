@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bda8bnngurjxo"
-path="res://.godot/imported/palco.png-cbd16bb38c99fcb0f72409072d317109.ctex"
+uid="uid://bg23d401u6w4p"
+path="res://.godot/imported/tapete.png-f7e98b88a6d6b4e5ebb2a6c665417859.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cenario/praca/palco.png"
-dest_files=["res://.godot/imported/palco.png-cbd16bb38c99fcb0f72409072d317109.ctex"]
+source_file="res://art/cenario/salao/tapete.png"
+dest_files=["res://.godot/imported/tapete.png-f7e98b88a6d6b4e5ebb2a6c665417859.ctex"]
 
 [params]
 
