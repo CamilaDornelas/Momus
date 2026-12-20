@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://bxwhy4tny5im7" path="res://scripts/objetos/interactable.gd" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
 [ext_resource type="Texture2D" uid="uid://cqdxe4ku6a7rx" path="res://art/fundos/praca_bordas.png" id="5"]
-[ext_resource type="TileSet" path="res://art/tiles/tileset_chao_praca.tres" id="6"]
+[ext_resource type="TileSet" uid="uid://dbbga4fl03lyi" path="res://art/tiles/tileset_chao_praca.tres" id="6"]
 [ext_resource type="Texture2D" uid="uid://c08oqxc8v1sby" path="res://art/cenario/praca/parede.png" id="7"]
 [ext_resource type="Texture2D" uid="uid://cpsqetiu1tyoj" path="res://art/cenario/praca/lamparina.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://bg23d401u6w4p" path="res://art/cenario/praca/tapete.png" id="9"]
@@ -55,7 +55,7 @@ position = Vector2(580, 40)
 texture = ExtResource("8")
 
 [node name="Tapete" type="Sprite2D" parent="." unique_id=946515225]
-position = Vector2(320, 238)
+position = Vector2(324, 204)
 texture = ExtResource("9")
 
 [node name="Fundo" type="Sprite2D" parent="." unique_id=321712503]
@@ -319,7 +319,7 @@ texture_scale = 1.5
 script = ExtResource("11")
 
 [node name="Lamparina6" type="PointLight2D" parent="Luzes" unique_id=1025944350]
-position = Vector2(320, 240)
+position = Vector2(314, 198)
 color = Color(1, 0.72, 0.45, 1)
 energy = 0.4
 texture = ExtResource("12")
