@@ -47,7 +47,7 @@ func _cena_momus() -> void:
 	tw2.tween_property(momus, "modulate:a", 1.0, 1.0)
 	await tw2.finished
 	await Dialogue.say([
-		"(Um homem vestido de mestre de cerimônias surge no palco.)",
+		"(Um homem vestido de palhaço surge no palco.)",
 		"(Ele olha para o público. Depois olha diretamente para Sara.)",
 		"(E sorri.)",
 		"Momus: Ah...",
