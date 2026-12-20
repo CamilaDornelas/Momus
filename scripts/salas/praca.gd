@@ -1,6 +1,6 @@
 extends Room
 ## PRAÇA CENTRAL - PRÓLOGO
-## 1. Sara entra no circo.
+## 1. Sara entra no circo (vindo do Lado de fora).
 ## 2. Ao chegar perto do palco, Momus aparece ("Temos uma nova convidada").
 ## 3. Ela tenta sair: o portão virou parede.
 ## 4. A passagem escondida no canto direito (que estava trancada) destranca -> Corredor.
@@ -17,10 +17,9 @@ func _on_room_start() -> void:
 		return
 	Game.set_flag("prologo")
 	await Dialogue.say([
-		"(Voltando para casa, Sara vê luzes onde antes existia só um terreno vazio.)",
-		"(Um circo enorme. Sem cartazes. Sem anúncios. Ainda assim, completamente montado.)",
-		"(Uma música toca lá dentro. Por curiosidade, ela entra.)",
-		"Sara: Quando esse circo chegou aqui?",
+		"(Lá dentro, a música fica mais alta.)",
+		"(Sara olha em volta. As pessoas da fila não estão em lugar nenhum.)",
+		"Sara: ...Cadê todo mundo?",
 	])
 	Game.set_objective("Explore o circo.")
 
