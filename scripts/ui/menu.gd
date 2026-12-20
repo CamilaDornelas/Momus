@@ -5,6 +5,9 @@ extends Control
 
 const FIRST_ROOM := "res://scenes/salas/praca.tscn"
 
+## Liga/desliga o movimento do fundo (respiração do Momus, brilho vermelho e brasas).
+@export var animar_fundo := true
+
 const COMO_JOGAR := """ANDAR: W A S D ou setas
 INTERAGIR / AVANÇAR DIÁLOGO: E, Espaço ou Enter
 PAUSAR: Esc
@@ -39,6 +42,7 @@ func _ready() -> void:
 	_back.pressed.connect(_hide_panel)
 	_panel.hide()
 	$Botoes/Jogar.grab_focus()
+	_animar_fundo()
 
 
 func _show_panel(text: String) -> void:
@@ -87,3 +91,18 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_play() -> void:
 	Game.new_game()
 	Transition.go(FIRST_ROOM, "inicio")
+
+
+## Momus "respira" (a capa cresce bem pouco) e o brilho vermelho atrás dele pulsa.
+## Os pontos de origem e tamanhos ficam nos nós Capa, Brilho e Brasas da cena.
+func _animar_fundo() -> void:
+	$Brasas.emitting = animar_fundo
+	if not animar_fundo:
+		return
+	var resp := create_tween().set_loops()
+	resp.tween_property($Capa, "scale", Vector2(1.008, 1.008), 3.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	resp.tween_property($Capa, "scale", Vector2.ONE, 3.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	$Brilho.modulate.a = 0.55
+	var pulso := create_tween().set_loops()
+	pulso.tween_property($Brilho, "modulate:a", 1.0, 2.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pulso.tween_property($Brilho, "modulate:a", 0.55, 2.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

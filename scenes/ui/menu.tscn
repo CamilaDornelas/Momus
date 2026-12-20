@@ -1,8 +1,41 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c36j3va0isfes"]
 
-[ext_resource type="Script" path="res://scripts/ui/menu.gd" id="1"]
-[ext_resource type="Texture2D" path="res://art/ui/capa.png" id="2_c2n5p"]
-[ext_resource type="Script" path="res://scripts/ui/volume_controls.gd" id="3_w6y0u"]
+[ext_resource type="Script" uid="uid://j214hgi0nw3k" path="res://scripts/ui/menu.gd" id="1"]
+[ext_resource type="Script" uid="uid://ddc4pvkwywex6" path="res://scripts/ui/volume_controls.gd" id="3_w6y0u"]
+[ext_resource type="Texture2D" uid="uid://dr83n7aja2a10" path="res://art/ui/capa_menu.png" id="4_capamenu"]
+[ext_resource type="Script" uid="uid://cj0y1sd84iftd" path="res://scripts/ui/botao_menu.gd" id="5_botao"]
+[ext_resource type="FontFile" uid="uid://daqms6ti8yk5g" path="res://fonts/IMFeENsc28P.ttf" id="6_fellsc"]
+[ext_resource type="FontFile" uid="uid://hnh1ajght5ub" path="res://fonts/IMFeENit28P.ttf" id="7_fellit"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_somar"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_brilho"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.78, 0.12, 0.16, 0.26, 0.78, 0.12, 0.16, 0.09, 0.78, 0.12, 0.16, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_brilho"]
+gradient = SubResource("Gradient_brilho")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_ponto"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ponto"]
+gradient = SubResource("Gradient_ponto")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_brasas"]
+offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
+colors = PackedColorArray(1, 0.35, 0.3, 0, 1, 0.35, 0.3, 0.9, 0.9, 0.2, 0.2, 0.6, 0.7, 0.1, 0.1, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2n5p"]
 content_margin_left = 14.0
@@ -18,7 +51,7 @@ border_color = Color(0.55, 0.12, 0.12, 1)
 
 [node name="Menu" type="Control" unique_id=1418258827]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1")
@@ -30,32 +63,65 @@ anchor_bottom = 1.0
 color = Color(0.07, 0.02, 0.03, 1)
 
 [node name="Capa" type="TextureRect" parent="." unique_id=1201448342]
-modulate = Color(0.55, 0.5, 0.5, 1)
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-texture = ExtResource("2_c2n5p")
+pivot_offset = Vector2(480, 360)
+texture = ExtResource("4_capamenu")
 expand_mode = 1
 stretch_mode = 6
 
+[node name="Brilho" type="TextureRect" parent="." unique_id=1607973486]
+material = SubResource("CanvasItemMaterial_somar")
+layout_mode = 0
+offset_left = 320.0
+offset_right = 640.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_brilho")
+expand_mode = 1
+
+[node name="Brasas" type="CPUParticles2D" parent="." unique_id=2064776710]
+material = SubResource("CanvasItemMaterial_somar")
+position = Vector2(470, 372)
+amount = 30
+texture = SubResource("GradientTexture2D_ponto")
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(170, 10)
+direction = Vector2(0, -1)
+spread = 12.0
+gravity = Vector2(0, -2)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+angular_velocity_min = -20.0
+angular_velocity_max = 20.0
+scale_amount_min = 0.12
+scale_amount_max = 0.28
+color_ramp = SubResource("Gradient_brasas")
+
 [node name="Titulo" type="Label" parent="." unique_id=1912160952]
 layout_mode = 0
-offset_top = 46.0
-offset_right = 640.0
-offset_bottom = 116.0
-theme_override_colors/font_color = Color(0.93, 0.85, 0.72, 1)
-theme_override_colors/font_shadow_color = Color(0.5, 0.05, 0.05, 1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 64
-text = "MOMUS"
-horizontal_alignment = 1
+offset_left = 75.0
+offset_top = 70.0
+offset_right = 345.0
+offset_bottom = 132.0
+theme_override_colors/font_color = Color(0.945, 0.89, 0.769, 1)
+theme_override_colors/font_shadow_color = Color(0.478, 0.102, 0.125, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("6_fellsc")
+theme_override_font_sizes/font_size = 56
+text = "Momus"
 
 [node name="Subtitulo" type="Label" parent="." unique_id=1898182174]
+visible = false
 layout_mode = 0
-offset_top = 118.0
-offset_right = 640.0
-offset_bottom = 140.0
+offset_left = 16.0
+offset_top = 142.0
+offset_right = 316.0
+offset_bottom = 164.0
 theme_override_colors/font_color = Color(0.8, 0.3, 0.3, 1)
 theme_override_font_sizes/font_size = 14
 text = "O  C I R C O"
@@ -63,41 +129,51 @@ horizontal_alignment = 1
 
 [node name="Frase" type="Label" parent="." unique_id=796964244]
 layout_mode = 0
-offset_top = 140.0
-offset_right = 640.0
-offset_bottom = 162.0
-theme_override_colors/font_color = Color(0.65, 0.6, 0.55, 1)
-theme_override_font_sizes/font_size = 10
-text = "\"Aqui, todo mundo tem um papel.\""
-horizontal_alignment = 1
+offset_left = 78.0
+offset_top = 134.0
+offset_right = 345.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0.725, 0.647, 0.541, 1)
+theme_override_fonts/font = ExtResource("7_fellit")
+theme_override_font_sizes/font_size = 11
+text = "Onde todos podem sorrir."
 
 [node name="Botoes" type="VBoxContainer" parent="." unique_id=528855236]
 layout_mode = 0
-offset_left = 250.0
-offset_top = 170.0
-offset_right = 390.0
-offset_bottom = 310.0
-theme_override_constants/separation = 6
+offset_left = 76.0
+offset_top = 168.0
+offset_right = 236.0
+offset_bottom = 300.0
+theme_override_constants/separation = 9
 
 [node name="Jogar" type="Button" parent="Botoes" unique_id=1581466119]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("6_fellsc")
+theme_override_font_sizes/font_size = 17
 text = "Jogar"
+script = ExtResource("5_botao")
+cor_normal = Color(0.914, 0.863, 0.761, 1)
 
 [node name="ComoJogar" type="Button" parent="Botoes" unique_id=59062540]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("6_fellsc")
+theme_override_font_sizes/font_size = 15
 text = "Como jogar"
+script = ExtResource("5_botao")
 
 [node name="Opcoes" type="Button" parent="Botoes" unique_id=507485080]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("6_fellsc")
+theme_override_font_sizes/font_size = 15
 text = "Opções"
+script = ExtResource("5_botao")
 
 [node name="Sair" type="Button" parent="Botoes" unique_id=1872465499]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("6_fellsc")
+theme_override_font_sizes/font_size = 15
 text = "Sair"
+script = ExtResource("5_botao")
 
 [node name="Painel" type="PanelContainer" parent="." unique_id=393789680]
 visible = false

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qpv3f7cvm48t"
-path="res://.godot/imported/capa.png-81e07c1c3bb6b2d9c4bb464f1b0e8359.ctex"
+uid="uid://dr83n7aja2a10"
+path="res://.godot/imported/capa_menu.png-cc661704b1a597b9d2e57569b53b243d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/ui/capa.png"
-dest_files=["res://.godot/imported/capa.png-81e07c1c3bb6b2d9c4bb464f1b0e8359.ctex"]
+source_file="res://art/ui/capa_menu.png"
+dest_files=["res://.godot/imported/capa_menu.png-cc661704b1a597b9d2e57569b53b243d.ctex"]
 
 [params]
 
