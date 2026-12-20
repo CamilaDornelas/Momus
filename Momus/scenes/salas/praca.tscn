@@ -1,0 +1,253 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/salas/praca.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/objetos/wall.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/objetos/interactable.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://art/fundos/praca.png" id="5"]
+[ext_resource type="Script" path="res://scripts/objetos/flicker.gd" id="6"]
+[ext_resource type="Texture2D" path="res://art/fx/luz.png" id="7"]
+[ext_resource type="Texture2D" path="res://art/personagens/crianca.png" id="8"]
+[ext_resource type="Texture2D" path="res://art/personagens/crianca2.png" id="9"]
+[ext_resource type="Texture2D" path="res://art/personagens/crianca3.png" id="10"]
+[ext_resource type="Texture2D" path="res://art/objetos/portao.png" id="11"]
+[ext_resource type="Texture2D" path="res://art/objetos/parede.png" id="12"]
+[ext_resource type="Texture2D" path="res://art/objetos/porta_pequena.png" id="13"]
+[ext_resource type="Texture2D" path="res://art/personagens/momus.png" id="14"]
+
+[node name="Praca" type="Node2D"]
+script = ExtResource("1")
+music = "circo"
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("5")
+centered = false
+
+[node name="Paredes" type="Node2D" parent="."]
+
+[node name="Topo" type="StaticBody2D" parent="Paredes"]
+position = Vector2(320, 40.0)
+script = ExtResource("2")
+size = Vector2(640, 80)
+
+[node name="Esquerda" type="StaticBody2D" parent="Paredes"]
+position = Vector2(8, 180)
+script = ExtResource("2")
+size = Vector2(16, 360)
+
+[node name="Direita" type="StaticBody2D" parent="Paredes"]
+position = Vector2(632, 180)
+script = ExtResource("2")
+size = Vector2(16, 360)
+
+[node name="Baixo" type="StaticBody2D" parent="Paredes"]
+position = Vector2(320, 352)
+script = ExtResource("2")
+size = Vector2(640, 16)
+
+[node name="Palco" type="StaticBody2D" parent="Paredes"]
+position = Vector2(320, 108)
+script = ExtResource("2")
+size = Vector2(180, 56)
+
+[node name="Objetos" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Objetos" instance=ExtResource("4")]
+position = Vector2(320, 300)
+
+[node name="BarracaDoces" type="Area2D" parent="Objetos"]
+position = Vector2(110, 185)
+script = ExtResource("3")
+size = Vector2(100, 56)
+lines = PackedStringArray("(Uma barraca de doces. Tudo coberto de poeira, como se ninguém comprasse nada há anos.)", "(Os pirulitos têm o formato de rostos sorrindo.)")
+lines_after = PackedStringArray("(Os pirulitos continuam sorrindo para você.)")
+show_placeholder = false
+
+[node name="Bilheteria" type="Area2D" parent="Objetos"]
+position = Vector2(530, 185)
+script = ExtResource("3")
+size = Vector2(100, 56)
+lines = PackedStringArray("(Uma bilheteria vazia. Na janela, um aviso:)", "\"ENTRADA GRATUITA. SAÍDA...\"", "(O resto do aviso foi arrancado.)")
+show_placeholder = false
+
+[node name="Crianca1" type="Area2D" parent="Objetos"]
+position = Vector2(200, 262)
+script = ExtResource("3")
+size = Vector2(16, 10)
+show_placeholder = false
+lines = PackedStringArray("(Uma criança parada no meio do circo.)", "(Sorrindo. Sem brincar.)")
+lines_after = PackedStringArray("(Ela continua sorrindo. Não pisca.)")
+hint_offset = Vector2(0, -54)
+shadow_radius = 8.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objetos/Crianca1"]
+texture = ExtResource("8")
+offset = Vector2(0, -23)
+
+[node name="Crianca2" type="Area2D" parent="Objetos"]
+position = Vector2(445, 278)
+script = ExtResource("3")
+size = Vector2(16, 10)
+show_placeholder = false
+lines = PackedStringArray("Criança: ...", "(Ela olha diretamente para Sara. Não diz nada.)", "(Continua sorrindo.)")
+lines_after = PackedStringArray("(Ainda olhando para você.)")
+hint_offset = Vector2(0, -54)
+shadow_radius = 8.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objetos/Crianca2"]
+texture = ExtResource("9")
+offset = Vector2(0, -23)
+
+[node name="Crianca3" type="Area2D" parent="Objetos"]
+position = Vector2(262, 214)
+script = ExtResource("3")
+size = Vector2(16, 10)
+show_placeholder = false
+lines = PackedStringArray("Criança: Aqui é muito divertido.", "Criança: Muito divertido.", "Criança: Muito divertido.")
+lines_after = PackedStringArray("Criança: Você vai gostar. Todo mundo gosta.")
+hint_offset = Vector2(0, -54)
+shadow_radius = 8.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objetos/Crianca3"]
+texture = ExtResource("10")
+offset = Vector2(0, -23)
+
+[node name="Cavalo" type="Area2D" parent="Objetos"]
+position = Vector2(80, 300)
+script = ExtResource("3")
+size = Vector2(28, 18)
+lines = PackedStringArray("(Um cavalo de carrossel, sozinho, longe de qualquer carrossel.)", "(A tinta dos olhos escorreu como se ele tivesse chorado.)")
+show_placeholder = false
+
+[node name="Placa" type="Area2D" parent="Objetos"]
+position = Vector2(225, 322)
+script = ExtResource("3")
+size = Vector2(40, 10)
+lines = PackedStringArray("\"BEM-VINDO AO ESPETÁCULO DA SUA VERDADE\"")
+show_placeholder = false
+
+[node name="PlacaSetas" type="Area2D" parent="Objetos"]
+position = Vector2(430, 322)
+script = ExtResource("3")
+size = Vector2(40, 10)
+lines = PackedStringArray("(Placas apontando para todos os lados:)", "\"SORRIA.  BRINQUE.  OBEDEÇA.  ESQUEÇA.\"")
+show_placeholder = false
+
+[node name="Portao" type="Area2D" parent="Objetos"]
+position = Vector2(320, 337)
+script = ExtResource("3")
+size = Vector2(64, 14)
+placeholder_color = Color(0.45, 0.1, 0.12, 1.0)
+hide_if_flag = "saida_sumiu"
+required_flag = "viu_momus"
+required_flag_lines = PackedStringArray("Sara: Ainda não... Quero ver o que tem lá dentro.")
+lines = PackedStringArray("Sara: Chega. Eu vou embora daqui.")
+event_name = "portao"
+show_placeholder = false
+hint_offset = Vector2(0, -26)
+
+[node name="Sprite2D" type="Sprite2D" parent="Objetos/Portao"]
+texture = ExtResource("11")
+offset = Vector2(0, -4)
+
+[node name="ParedeNova" type="Area2D" parent="Objetos"]
+position = Vector2(320, 337)
+script = ExtResource("3")
+size = Vector2(64, 14)
+placeholder_color = Color(0.2, 0.17, 0.18, 1.0)
+only_if_flag = "saida_sumiu"
+lines = PackedStringArray("(Onde antes ficava o portão, agora existe só uma parede.)", "(Fria. Como se sempre tivesse estado ali.)")
+show_placeholder = false
+hint_offset = Vector2(0, -26)
+
+[node name="Sprite2D" type="Sprite2D" parent="Objetos/ParedeNova"]
+texture = ExtResource("12")
+offset = Vector2(0, -4)
+
+[node name="PortaPequena" type="Area2D" parent="Objetos"]
+position = Vector2(612, 292)
+script = ExtResource("3")
+size = Vector2(14, 28)
+placeholder_color = Color(0.3, 0.2, 0.14, 1.0)
+only_if_flag = "saida_sumiu"
+sfx = "porta"
+lines = PackedStringArray("(Uma porta pequena, escondida atrás da bilheteria.)", "(Sara abre a porta. Uma criança está sentada no chão.)", "Criança: Você também veio brincar?", "Sara: Qual é o seu nome?", "(Silêncio. A criança continua sorrindo.)", "(Atrás dela, um corredor estreito leva para dentro do circo.)")
+lines_after = PackedStringArray("(O corredor de serviço continua ali.)")
+go_to_scene = "res://scenes/salas/corredor.tscn"
+go_to_spawn = "da_praca"
+show_placeholder = false
+hint_offset = Vector2(0, -22)
+
+[node name="Sprite2D" type="Sprite2D" parent="Objetos/PortaPequena"]
+texture = ExtResource("13")
+offset = Vector2(0, 0)
+
+[node name="GatilhoPalco" type="Area2D" parent="Objetos"]
+position = Vector2(320, 168)
+script = ExtResource("3")
+size = Vector2(220, 26)
+show_placeholder = false
+solid = false
+auto_enter = true
+one_shot = true
+event_name = "momus_palco"
+
+[node name="Momus" type="Sprite2D" parent="Objetos"]
+visible = false
+position = Vector2(320, 124)
+texture = ExtResource("14")
+offset = Vector2(0, -35)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="inicio" type="Marker2D" parent="Spawns"]
+position = Vector2(320, 300)
+
+[node name="do_corredor" type="Marker2D" parent="Spawns"]
+position = Vector2(582, 292)
+
+[node name="Luz" type="CanvasModulate" parent="."]
+color = Color(0.66, 0.58, 0.6, 1.0)
+
+[node name="Luzes" type="Node2D" parent="."]
+
+[node name="Lamparina1" type="PointLight2D" parent="Luzes"]
+position = Vector2(34, 38)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.9
+texture = ExtResource("7")
+texture_scale = 1.6
+script = ExtResource("6")
+
+[node name="Lamparina2" type="PointLight2D" parent="Luzes"]
+position = Vector2(320, 70)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.7
+texture = ExtResource("7")
+texture_scale = 3.2
+script = ExtResource("6")
+
+[node name="Lamparina3" type="PointLight2D" parent="Luzes"]
+position = Vector2(110, 150)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.5
+texture = ExtResource("7")
+texture_scale = 1.8
+script = ExtResource("6")
+
+[node name="Lamparina4" type="PointLight2D" parent="Luzes"]
+position = Vector2(530, 150)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.5
+texture = ExtResource("7")
+texture_scale = 1.8
+script = ExtResource("6")
+
+[node name="Lamparina5" type="PointLight2D" parent="Luzes"]
+position = Vector2(320, 240)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.45
+texture = ExtResource("7")
+texture_scale = 3.0
+script = ExtResource("6")

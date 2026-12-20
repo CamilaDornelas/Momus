@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/story.gd" id="1"]
+
+[node name="FinalRuim" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+lines = PackedStringArray("(Os passos se misturam. As risadas ficam cada vez mais altas.)", "Momus: Viu só? Você também erra.", "Momus: Todo mundo estava olhando.", "(Sara percebe que está sorrindo. Ela não sabe desde quando.)", "(Momus estende a mão.)", "(Ela aceita.)", "Momus: O espetáculo vai começar.", "(As luzes acendem. Sara agora usa uma roupa de circo.)")
+title_text = "FINAL RUIM"
+subtitle_text = "Sara agora faz parte do circo."
+title_color = Color(0.85, 0.2, 0.25, 1)
+music = "momus"
+show_retry = true

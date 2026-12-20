@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/salas/corredor.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/objetos/wall.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/objetos/interactable.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://art/fundos/corredor.png" id="5"]
+[ext_resource type="Script" path="res://scripts/objetos/flicker.gd" id="6"]
+[ext_resource type="Texture2D" path="res://art/fx/luz.png" id="7"]
+[ext_resource type="Texture2D" path="res://art/personagens/crianca3.png" id="8"]
+
+[node name="Corredor" type="Node2D"]
+script = ExtResource("1")
+music = "circo"
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("5")
+centered = false
+
+[node name="Paredes" type="Node2D" parent="."]
+
+[node name="Topo" type="StaticBody2D" parent="Paredes"]
+position = Vector2(320, 45.0)
+script = ExtResource("2")
+size = Vector2(640, 90)
+
+[node name="Esquerda" type="StaticBody2D" parent="Paredes"]
+position = Vector2(8, 180)
+script = ExtResource("2")
+size = Vector2(16, 360)
+
+[node name="Direita" type="StaticBody2D" parent="Paredes"]
+position = Vector2(632, 180)
+script = ExtResource("2")
+size = Vector2(16, 360)
+
+[node name="Baixo" type="StaticBody2D" parent="Paredes"]
+position = Vector2(320, 352)
+script = ExtResource("2")
+size = Vector2(640, 16)
+
+[node name="Objetos" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Objetos" instance=ExtResource("4")]
+position = Vector2(585, 292)
+
+[node name="Desenho" type="Area2D" parent="Objetos"]
+position = Vector2(200, 82)
+script = ExtResource("3")
+size = Vector2(30, 18)
+lines = PackedStringArray("(Um desenho infantil preso na parede com fita.)", "(Uma criança e uma mulher de mãos dadas. O rosto da mulher foi apagado com borracha.)", "(No alto do desenho, quatro símbolos em fila:)", "(Uma ESTRELA, uma LUA, um CORAÇÃO e uma COROA.)", "(Atrás do desenho, uma letra torta:)", "\"Eu gostava de desenhar. Ele disse que eu desenhava mal.\"", "\"Então eu comecei a desenhar o que ele queria.\"")
+lines_after = PackedStringArray("(Quatro símbolos em fila: ESTRELA, LUA, CORAÇÃO, COROA.)")
+set_flag = "viu_desenho"
+event_name = "desenho"
+show_placeholder = false
+
+[node name="Estrela" type="Area2D" parent="Objetos"]
+position = Vector2(90, 214)
+script = ExtResource("3")
+size = Vector2(24, 18)
+lines = PackedStringArray("(Um caixote de madeira. Alguém pintou uma ESTRELA nele.)", "(Embaixo da estrela, riscado com prego: 3)")
+show_placeholder = false
+
+[node name="Lua" type="Area2D" parent="Objetos"]
+position = Vector2(530, 82)
+script = ExtResource("3")
+size = Vector2(24, 18)
+lines = PackedStringArray("(Um cartaz rasgado. Sobrou só o desenho de uma LUA.)", "(No canto, escrito a lápis: 7)")
+show_placeholder = false
+
+[node name="Coracao" type="Area2D" parent="Objetos"]
+position = Vector2(250, 305)
+script = ExtResource("3")
+size = Vector2(20, 12)
+lines = PackedStringArray("(Um caco de espelho no chão. Alguém desenhou um CORAÇÃO nele com batom.)", "(Ao lado do coração: 1)")
+show_placeholder = false
+
+[node name="Coroa" type="Area2D" parent="Objetos"]
+position = Vector2(470, 300)
+script = ExtResource("3")
+size = Vector2(28, 18)
+lines = PackedStringArray("(Um baú de fantasias. Na tampa, uma COROA de papel colada.)", "(Dentro da coroa, alguém escreveu: 5)")
+show_placeholder = false
+
+[node name="Caixa" type="Area2D" parent="Objetos"]
+position = Vector2(320, 205)
+script = ExtResource("3")
+size = Vector2(28, 18)
+event_name = "caixa"
+show_placeholder = false
+
+[node name="Armario" type="Area2D" parent="Objetos"]
+position = Vector2(420, 78)
+script = ExtResource("3")
+size = Vector2(34, 24)
+required_item = "Chave pequena"
+consume_item = true
+missing_item_lines = PackedStringArray("(Um armário de metal, fechado com um cadeado pequeno.)")
+used_item_lines = PackedStringArray("(A chave pequena entra no cadeado. Clique.)")
+lines = PackedStringArray("(Dentro do armário: uma sapatilha de balé infantil e uma fotografia.)", "(Na foto, uma menina de collant segura uma medalha. Ela parece feliz de verdade.)", "(No verso, escrito à mão: \"Primeiro lugar.\")", "Sara: Quem é você...?")
+lines_after = PackedStringArray("(O armário está vazio agora.)")
+give_items = PackedStringArray("Sapatilha", "Fotografia")
+set_flag = "abriu_armario"
+event_name = "armario"
+show_placeholder = false
+
+[node name="Ferramentas" type="Area2D" parent="Objetos"]
+position = Vector2(110, 82)
+script = ExtResource("3")
+size = Vector2(28, 18)
+lines = PackedStringArray("(Ferramentas enferrujadas. Martelos, pregos, um serrote.)", "(Tudo pequeno demais para as mãos de um adulto.)")
+show_placeholder = false
+
+[node name="CartazAntigo" type="Area2D" parent="Objetos"]
+position = Vector2(300, 82)
+script = ExtResource("3")
+size = Vector2(26, 18)
+lines = PackedStringArray("(Um cartaz antigo: \"MOMUS - O ESPETÁCULO DA SUA VERDADE\".)", "(A data foi arrancada. O papel parece ter mais de cem anos.)")
+show_placeholder = false
+
+[node name="Caixotes" type="Area2D" parent="Objetos"]
+position = Vector2(560, 200)
+script = ExtResource("3")
+size = Vector2(40, 24)
+lines = PackedStringArray("(Caixotes cheios de fantasias velhas. Todas do tamanho de crianças.)")
+show_placeholder = false
+
+[node name="PortaBailarina" type="Area2D" parent="Objetos"]
+position = Vector2(22, 200)
+script = ExtResource("3")
+size = Vector2(12, 36)
+placeholder_color = Color(0.75, 0.55, 0.6, 1.0)
+required_item = "Sapatilha"
+consume_item = true
+missing_item_lines = PackedStringArray("(Uma porta sem maçaneta.)", "(No lugar da fechadura, há um encaixe no formato de uma sapatilha de balé.)")
+used_item_lines = PackedStringArray("(Sara encaixa a sapatilha. Ela serve perfeitamente.)", "(Do outro lado, uma música de caixinha começa a tocar.)")
+lines_after = PackedStringArray()
+sfx = "porta"
+go_to_scene = "res://scenes/salas/sala_bailarina.tscn"
+go_to_spawn = "do_corredor"
+show_placeholder = false
+
+[node name="PortaPraca" type="Area2D" parent="Objetos"]
+position = Vector2(620, 292)
+script = ExtResource("3")
+size = Vector2(10, 30)
+placeholder_color = Color(0.3, 0.2, 0.14, 1.0)
+sfx = "porta"
+go_to_scene = "res://scenes/salas/praca.tscn"
+go_to_spawn = "do_corredor"
+show_placeholder = false
+
+[node name="CriancaSusto" type="Sprite2D" parent="Objetos"]
+visible = false
+position = Vector2(320, 250)
+texture = ExtResource("8")
+offset = Vector2(0, -23)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="da_praca" type="Marker2D" parent="Spawns"]
+position = Vector2(585, 292)
+
+[node name="da_bailarina" type="Marker2D" parent="Spawns"]
+position = Vector2(60, 200)
+
+[node name="Luz" type="CanvasModulate" parent="."]
+color = Color(0.66, 0.58, 0.6, 1.0)
+
+[node name="Luzes" type="Node2D" parent="."]
+
+[node name="Lamparina1" type="PointLight2D" parent="Luzes"]
+position = Vector2(160, 24)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.9
+texture = ExtResource("7")
+texture_scale = 2.0
+script = ExtResource("6")
+
+[node name="Lamparina2" type="PointLight2D" parent="Luzes"]
+position = Vector2(360, 24)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.9
+texture = ExtResource("7")
+texture_scale = 2.0
+script = ExtResource("6")
+
+[node name="Lamparina3" type="PointLight2D" parent="Luzes"]
+position = Vector2(480, 24)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.8
+texture = ExtResource("7")
+texture_scale = 2.0
+script = ExtResource("6")
+
+[node name="Lamparina4" type="PointLight2D" parent="Luzes"]
+position = Vector2(320, 220)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.4
+texture = ExtResource("7")
+texture_scale = 3.4
+script = ExtResource("6")

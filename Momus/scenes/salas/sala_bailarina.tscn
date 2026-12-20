@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/salas/sala_bailarina.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/objetos/wall.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/objetos/interactable.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://art/fundos/sala_bailarina.png" id="5"]
+[ext_resource type="Script" path="res://scripts/objetos/flicker.gd" id="6"]
+[ext_resource type="Texture2D" path="res://art/fx/luz.png" id="7"]
+[ext_resource type="Texture2D" path="res://art/personagens/bailarina.png" id="8"]
+
+[node name="SalaBailarina" type="Node2D"]
+script = ExtResource("1")
+music = "bailarina"
+
+[node name="Fundo" type="Sprite2D" parent="."]
+texture = ExtResource("5")
+centered = false
+
+[node name="Paredes" type="Node2D" parent="."]
+
+[node name="Topo" type="StaticBody2D" parent="Paredes"]
+position = Vector2(320, 45.0)
+script = ExtResource("2")
+size = Vector2(640, 90)
+
+[node name="Esquerda" type="StaticBody2D" parent="Paredes"]
+position = Vector2(8, 180)
+script = ExtResource("2")
+size = Vector2(16, 360)
+
+[node name="Direita" type="StaticBody2D" parent="Paredes"]
+position = Vector2(632, 180)
+script = ExtResource("2")
+size = Vector2(16, 360)
+
+[node name="Baixo" type="StaticBody2D" parent="Paredes"]
+position = Vector2(320, 352)
+script = ExtResource("2")
+size = Vector2(640, 16)
+
+[node name="Objetos" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="Objetos" instance=ExtResource("4")]
+position = Vector2(588, 220)
+
+[node name="Espelho1" type="Area2D" parent="Objetos"]
+position = Vector2(110, 80)
+script = ExtResource("3")
+size = Vector2(32, 22)
+lines = PackedStringArray("(Seu reflexo está parado.)", "(Você não está.)")
+show_placeholder = false
+
+[node name="Espelho2" type="Area2D" parent="Objetos"]
+position = Vector2(230, 80)
+script = ExtResource("3")
+size = Vector2(32, 22)
+lines = PackedStringArray("(No reflexo, há uma criança sentada atrás de você.)", "(Você se vira. Não tem ninguém.)")
+show_placeholder = false
+
+[node name="Espelho3" type="Area2D" parent="Objetos"]
+position = Vector2(410, 80)
+script = ExtResource("3")
+size = Vector2(32, 22)
+lines = PackedStringArray("(O espelho mostra a sala vazia.)", "(Sem você.)")
+show_placeholder = false
+
+[node name="Espelho4" type="Area2D" parent="Objetos"]
+position = Vector2(530, 80)
+script = ExtResource("3")
+size = Vector2(32, 22)
+lines = PackedStringArray("(Dentro do espelho, uma porta que não existe na sala.)", "(Quando você pisca, ela some.)")
+show_placeholder = false
+
+[node name="CaixaMusica" type="Area2D" parent="Objetos"]
+position = Vector2(90, 285)
+script = ExtResource("3")
+size = Vector2(22, 14)
+sfx = "caixinha"
+lines = PackedStringArray("(Uma caixa de música. A bailarina de dentro está quebrada ao meio.)", "(Mesmo assim, ela continua girando.)")
+show_placeholder = false
+
+[node name="Diario" type="Area2D" parent="Objetos"]
+position = Vector2(555, 285)
+script = ExtResource("3")
+size = Vector2(16, 12)
+lines = PackedStringArray("(Um diário pequeno, de capa cor-de-rosa.)", "\"Hoje errei um passo na apresentação. Todo mundo viu.\"", "\"A professora disse que estava tudo bem. Mas eu sei que não estava.\"", "\"As meninas riram. Eu ouvi.\"", "\"Um homem de cartola disse que aqui ninguém erra. Que aqui eu ia ser perfeita.\"", "\"Eu só preciso continuar sorrindo.\"")
+lines_after = PackedStringArray("\"Eu só preciso continuar sorrindo.\"")
+give_items = PackedStringArray("Diário da Bailarina")
+set_flag = "leu_diario"
+event_name = "diario"
+show_placeholder = false
+
+[node name="Manequim" type="Area2D" parent="Objetos"]
+position = Vector2(60, 170)
+script = ExtResource("3")
+size = Vector2(14, 10)
+lines = PackedStringArray("(Um manequim com um collant pequeno. Ele está virado para a parede.)")
+lines_after = PackedStringArray("(O manequim agora está virado para você.)")
+show_placeholder = false
+
+[node name="Bailarina" type="Area2D" parent="Objetos"]
+position = Vector2(320, 200)
+script = ExtResource("3")
+size = Vector2(16, 10)
+show_placeholder = false
+required_flag = "leu_diario"
+required_flag_lines = PackedStringArray("(Uma menina de collant dança no centro da sala. Gira, gira, gira.)", "(Ela sorri. Mas não parece te ver.)", "(Talvez exista algo nesta sala que explique quem ela é.)")
+event_name = "bailarina"
+hint_offset = Vector2(0, -54)
+shadow_radius = 8.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Objetos/Bailarina"]
+texture = ExtResource("8")
+offset = Vector2(0, -23)
+
+[node name="PortaCorredor" type="Area2D" parent="Objetos"]
+position = Vector2(620, 220)
+script = ExtResource("3")
+size = Vector2(10, 30)
+placeholder_color = Color(0.3, 0.2, 0.14, 1.0)
+sfx = "porta"
+go_to_scene = "res://scenes/salas/corredor.tscn"
+go_to_spawn = "da_bailarina"
+show_placeholder = false
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="do_corredor" type="Marker2D" parent="Spawns"]
+position = Vector2(588, 220)
+
+[node name="Luz" type="CanvasModulate" parent="."]
+color = Color(0.66, 0.58, 0.6, 1.0)
+
+[node name="Luzes" type="Node2D" parent="."]
+
+[node name="Lamparina1" type="PointLight2D" parent="Luzes"]
+position = Vector2(170, 30)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.9
+texture = ExtResource("7")
+texture_scale = 2.0
+script = ExtResource("6")
+
+[node name="Lamparina2" type="PointLight2D" parent="Luzes"]
+position = Vector2(320, 30)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.9
+texture = ExtResource("7")
+texture_scale = 2.4
+script = ExtResource("6")
+
+[node name="Lamparina3" type="PointLight2D" parent="Luzes"]
+position = Vector2(470, 30)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.9
+texture = ExtResource("7")
+texture_scale = 2.0
+script = ExtResource("6")
+
+[node name="Lamparina4" type="PointLight2D" parent="Luzes"]
+position = Vector2(320, 205)
+color = Color(1.0, 0.72, 0.45, 1.0)
+energy = 0.55
+texture = ExtResource("7")
+texture_scale = 3.0
+script = ExtResource("6")
