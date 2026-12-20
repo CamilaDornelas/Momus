@@ -15,6 +15,7 @@ const WALK_FPS := 7.0
 const STEP_INTERVAL := 0.32
 
 var facing := Vector2.DOWN
+var auto_dir := Vector2.ZERO ## Usado em cenas: faz a Sara andar sozinha (com o jogo travado)
 var nearby: Array[Node] = []
 var _anim_time := 0.0
 var _step_time := 0.0
@@ -32,6 +33,8 @@ func _physics_process(delta: float) -> void:
 	var dir := Vector2.ZERO
 	if not Game.is_locked():
 		dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	elif auto_dir != Vector2.ZERO:
+		dir = auto_dir
 	var moving := dir.length() > 0.1
 	if moving:
 		if absf(dir.x) > absf(dir.y):
