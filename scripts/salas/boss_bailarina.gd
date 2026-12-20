@@ -46,18 +46,19 @@ var _spin_frames: Array[Texture2D] = []
 var _spin_i := 0
 var _momus_tex: Texture2D
 
-var _stage: Control
-var _bailarina: TextureRect
-var _big_arrow: TextureRect
-var _mirrors: Array[Panel] = []
+# Partes da tela: ficam na cena (boss_bailarina.tscn). Para mudar de lugar, arraste no editor.
+@onready var _stage: Control = $Palco
+@onready var _bailarina: TextureRect = $Palco/Bailarina
+@onready var _big_arrow: TextureRect = $Palco/SetaGrande
+@onready var _slots: HBoxContainer = $Passos
+@onready var _status: Label = $Status
+@onready var _timer_bar: ColorRect = $BarraTempo
+@onready var _timer_fill: ColorRect = $BarraTempo/Preenchimento
+@onready var _taunt: Label = $Provocacao
+@onready var _flash: ColorRect = $Flash
+var _mirrors: Array[Control] = []
 var _mirror_arrows: Array[TextureRect] = []
 var _mirror_dancers: Array[TextureRect] = []
-var _slots: HBoxContainer
-var _status: Label
-var _timer_bar: ColorRect
-var _timer_fill: ColorRect
-var _taunt: Label
-var _flash: ColorRect
 
 signal frame_tick ## emitido a cada quadro (para quando o jogo pausar, o boss pausar junto)
 
@@ -79,125 +80,20 @@ func _ready() -> void:
 		at.region = Rect2(i * 50, 0, 50, 48)
 		_spin_frames.append(at)
 	_momus_tex = load("res://art/personagens/momus.png")
-	_build()
+	# espelhos: cada filho de Palco/Espelhos (Espelho1, Espelho2...) tem Moldura, Reflexo e Seta
+	for m in $Palco/Espelhos.get_children():
+		_mirrors.append(m)
+		_mirror_dancers.append(m.get_node("Reflexo"))
+		_mirror_arrows.append(m.get_node("Seta"))
+		(m.get_node("Seta") as TextureRect).texture = null
+	_status.text = ""
+	_timer_fill.size.x = _timer_bar.size.x
 	Hud.show_hud(true)
-	Hud.show_autoestima(true)
+	Hud.show_autoestima(true, Vector2(424, 318))
 	Atmosfera.set_enabled(true)
 	Game.set_objective("Repita os passos da Bailarina.")
 	Audio.play_music("bailarina")
 	_start.call_deferred()
-
-
-# ---------------------------------------------------------------- montagem da tela
-func _build() -> void:
-	var bg := TextureRect.new()
-	bg.texture = load("res://art/fundos/boss.png")
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(bg)
-
-	_stage = Control.new()
-	_stage.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_stage)
-
-
-	# Bailarina no centro
-	_bailarina = TextureRect.new()
-	_bailarina.texture = _bailarina_tex
-	_bailarina.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_bailarina.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_bailarina.size = Vector2(150, 144)
-	_bailarina.position = Vector2(245, 56)
-	_bailarina.pivot_offset = Vector2(75, 144)
-	_stage.add_child(_bailarina)
-
-	_big_arrow = TextureRect.new()
-	_big_arrow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_big_arrow.size = Vector2(56, 56)
-	_big_arrow.position = Vector2(392, 100)
-	_big_arrow.hide()
-	_stage.add_child(_big_arrow)
-
-	# 3 espelhos (fases com cópias)
-	for m in 3:
-		var p := Panel.new()
-		p.position = Vector2(70 + m * 180, 52)
-		p.size = Vector2(140, 150)
-		p.add_theme_stylebox_override("panel", _mirror_style(Color(0.55, 0.45, 0.3)))
-		p.hide()
-		_stage.add_child(p)
-		_mirrors.append(p)
-		var d := TextureRect.new()
-		d.texture = _bailarina_tex
-		d.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		d.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		d.size = Vector2(64, 96)
-		d.position = Vector2(8, 40)
-		d.modulate = Color(0.8, 0.85, 1.0, 0.85)
-		p.add_child(d)
-		_mirror_dancers.append(d)
-		var a := TextureRect.new()
-		a.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		a.size = Vector2(44, 44)
-		a.position = Vector2(84, 62)
-		p.add_child(a)
-		_mirror_arrows.append(a)
-
-	_status = Label.new()
-	_status.position = Vector2(0, 212)
-	_status.size = Vector2(640, 20)
-	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status.add_theme_font_size_override("font_size", 14)
-	_status.add_theme_color_override("font_color", Color(0.95, 0.85, 0.6))
-	add_child(_status)
-
-	_slots = HBoxContainer.new()
-	_slots.position = Vector2(0, 238)
-	_slots.size = Vector2(640, 32)
-	_slots.alignment = BoxContainer.ALIGNMENT_CENTER
-	_slots.add_theme_constant_override("separation", 6)
-	add_child(_slots)
-
-	# barra de tempo (fundo + preenchimento)
-	_timer_bar = ColorRect.new()
-	_timer_bar.color = Color(0.2, 0.15, 0.1)
-	_timer_bar.position = Vector2(170, 280)
-	_timer_bar.size = Vector2(300, 5)
-	_timer_bar.hide()
-	add_child(_timer_bar)
-	_timer_fill = ColorRect.new()
-	_timer_fill.color = Color(0.9, 0.75, 0.4)
-	_timer_fill.size = Vector2(300, 5)
-	_timer_bar.add_child(_timer_fill)
-
-	var help := Label.new()
-	help.text = "Repita os passos com as SETAS ou W A S D"
-	help.position = Vector2(0, 340)
-	help.size = Vector2(640, 16)
-	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	help.add_theme_font_size_override("font_size", 9)
-	help.add_theme_color_override("font_color", Color(0.6, 0.55, 0.5))
-	add_child(help)
-
-	_taunt = Label.new()
-	_taunt.add_theme_font_size_override("font_size", 16)
-	_taunt.add_theme_color_override("font_color", Color(1, 0.3, 0.3))
-	_taunt.modulate.a = 0.0
-	add_child(_taunt)
-
-	_flash = ColorRect.new()
-	_flash.color = Color(0.8, 0.0, 0.1, 0.0)
-	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_flash)
-
-
-func _mirror_style(border: Color) -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.16, 0.17, 0.22)
-	sb.border_color = border
-	sb.set_border_width_all(4)
-	sb.set_corner_radius_all(40)
-	return sb
 
 
 # ---------------------------------------------------------------- tempo (respeita a pausa)
@@ -252,7 +148,7 @@ func _announce(i: int, r: Dictionary) -> void:
 		lines = ["Bailarina: Mais um passo."]
 	elif i == 2:
 		lines = [
-			"(Os espelhos se acendem. Três Bailarinas aparecem.)",
+			"(Os espelhos da sala se acendem. Em cada um, uma Bailarina.)",
 			"Bailarina: Só uma de nós é de verdade.",
 			"(Observe qual espelho BRILHA primeiro e repita os passos dele.)",
 		]
@@ -295,26 +191,26 @@ func _play_round(_i: int, r: Dictionary) -> bool:
 	await _wait(0.5)
 
 	if r["mirror"]:
-		var real := randi() % 3
+		var real := randi() % _mirrors.size()
 		var seqs := []
-		for m in 3:
+		for m in _mirrors.size():
 			seqs.append(seq if m == real else _random_seq(n))
-		for m in 3:
+		for m in _mirrors.size():
 			_mirror_arrows[m].texture = null
-			_mirrors[m].add_theme_stylebox_override("panel", _mirror_style(Color(0.55, 0.45, 0.3)))
+			_mirrors[m].get_child(0).modulate = Color.WHITE
 		# o espelho verdadeiro brilha primeiro
 		Audio.play_sfx("brilho")
-		_mirrors[real].add_theme_stylebox_override("panel", _mirror_style(Color(1.0, 0.95, 0.6)))
+		_mirrors[real].get_child(0).modulate = Color(2.2, 1.8, 0.9)
 		await _wait(0.45)
-		_mirrors[real].add_theme_stylebox_override("panel", _mirror_style(Color(0.55, 0.45, 0.3)))
+		_mirrors[real].get_child(0).modulate = Color.WHITE
 		await _wait(0.35)
 		for k in n:
-			for m in 3:
+			for m in _mirrors.size():
 				_mirror_arrows[m].texture = _arrow_tex[seqs[m][k]]
 				_pop(_mirror_dancers[m])
 			Audio.play_sfx("nota_%d" % seq[k])
 			await _wait(show_time)
-			for m in 3:
+			for m in _mirrors.size():
 				_mirror_arrows[m].texture = null
 			await _wait(0.12)
 	else:
@@ -361,7 +257,7 @@ func _play_round(_i: int, r: Dictionary) -> bool:
 			if next_taunt <= 0.0:
 				_show_taunt()
 				next_taunt = randf_range(1.0, 1.8)
-		_timer_fill.size.x = 300.0 * clampf(1.0 - t / limit, 0.0, 1.0)
+		_timer_fill.size.x = _timer_bar.size.x * clampf(1.0 - t / limit, 0.0, 1.0)
 		await frame_tick
 		t += _last_delta
 	_accepting = false
@@ -389,7 +285,7 @@ func _clear_slots(n: int) -> void:
 		c.queue_free()
 	for k in n:
 		var slot := TextureRect.new()
-		slot.custom_minimum_size = Vector2(30, 30)
+		slot.custom_minimum_size = Vector2(24, 24)
 		slot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		slot.modulate = Color(1, 1, 1, 0.15)
 		_slots.add_child(slot)
@@ -410,7 +306,11 @@ func _pop(node: Control) -> void:
 
 func _show_taunt() -> void:
 	_taunt.text = "Momus: " + TAUNTS.pick_random()
-	_taunt.position = Vector2(randf_range(20, 380), randf_range(40, 180))
+	# só nas laterais, para não cobrir a Bailarina nem as setas
+	var w := _taunt.get_minimum_size().x
+	var lado_esq := randf() < 0.5
+	var x := randf_range(12, 40) if lado_esq else 640.0 - w - randf_range(12, 40)
+	_taunt.position = Vector2(x, randf_range(130, 200))
 	_taunt.modulate.a = 1.0
 	Audio.play_sfx("risadas", randf_range(0.9, 1.2), -10.0)
 	var tw := create_tween()

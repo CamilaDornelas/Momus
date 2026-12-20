@@ -1,10 +1,258 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/salas/boss_bailarina.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/salas/boss_bailarina.gd" id="1_tah48"]
+[ext_resource type="Texture2D" path="res://art/fundos/boss.png" id="2_25obx"]
+[ext_resource type="Texture2D" path="res://art/personagens/bailarina.png" id="3_88fea"]
+[ext_resource type="Texture2D" path="res://art/personagens/sara.png" id="4_c0tra"]
+[ext_resource type="Texture2D" path="res://art/ui/seta_0.png" id="5_5hkag"]
+[ext_resource type="Texture2D" path="res://art/cenario/sala_bailarina/espelho.png" id="6_i2x2u"]
 
-[node name="BossBailarina" type="Control"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_76dhv"]
+atlas = ExtResource("4_c0tra")
+region = Rect2(0, 144, 32, 48)
+
+[node name="BossBailarina" type="Control" unique_id=1309809816]
 layout_mode = 3
-anchors_preset = 15
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource("1")
+script = ExtResource("1_tah48")
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=401295604]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_25obx")
+
+[node name="Palco" type="Control" parent="." unique_id=398509364]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Bailarina" type="TextureRect" parent="Palco" unique_id=403047304]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 162.0
+offset_right = 345.0
+offset_bottom = 210.0
+pivot_offset = Vector2(25, 48)
+texture = ExtResource("3_88fea")
+stretch_mode = 3
+
+[node name="Sara" type="TextureRect" parent="Palco" unique_id=276191996]
+layout_mode = 0
+offset_left = 304.0
+offset_top = 286.0
+offset_right = 336.0
+offset_bottom = 334.0
+texture = SubResource("AtlasTexture_76dhv")
+
+[node name="SetaGrande" type="TextureRect" parent="Palco" unique_id=1285145281]
+visible = false
+layout_mode = 0
+offset_left = 304.0
+offset_top = 122.0
+offset_right = 336.0
+offset_bottom = 154.0
+texture = ExtResource("5_5hkag")
+expand_mode = 1
+
+[node name="Espelhos" type="Control" parent="Palco" unique_id=210189890]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Espelho1" type="Control" parent="Palco/Espelhos" unique_id=192921745]
+visible = false
+anchors_preset = 0
+offset_left = 83.5
+offset_top = 12.0
+offset_right = 136.5
+offset_bottom = 98.0
+
+[node name="Moldura" type="TextureRect" parent="Palco/Espelhos/Espelho1" unique_id=964986211]
+layout_mode = 0
+offset_right = 53.0
+offset_bottom = 86.0
+texture = ExtResource("6_i2x2u")
+
+[node name="Reflexo" type="TextureRect" parent="Palco/Espelhos/Espelho1" unique_id=2012107122]
+modulate = Color(0.8, 0.8, 1, 0.75)
+layout_mode = 0
+offset_left = 10.5
+offset_top = 30.0
+offset_right = 42.5
+offset_bottom = 78.0
+pivot_offset = Vector2(16, 48)
+texture = ExtResource("3_88fea")
+
+[node name="Seta" type="TextureRect" parent="Palco/Espelhos/Espelho1" unique_id=1297392346]
+layout_mode = 0
+offset_left = 15.5
+offset_top = 7.0
+offset_right = 37.5
+offset_bottom = 29.0
+texture = ExtResource("5_5hkag")
+expand_mode = 1
+
+[node name="Espelho2" type="Control" parent="Palco/Espelhos" unique_id=1817376280]
+visible = false
+anchors_preset = 0
+offset_left = 203.5
+offset_top = 12.0
+offset_right = 256.5
+offset_bottom = 98.0
+
+[node name="Moldura" type="TextureRect" parent="Palco/Espelhos/Espelho2" unique_id=1789172846]
+layout_mode = 0
+offset_right = 53.0
+offset_bottom = 86.0
+texture = ExtResource("6_i2x2u")
+
+[node name="Reflexo" type="TextureRect" parent="Palco/Espelhos/Espelho2" unique_id=87216144]
+modulate = Color(0.8, 0.8, 1, 0.75)
+layout_mode = 0
+offset_left = 10.5
+offset_top = 30.0
+offset_right = 42.5
+offset_bottom = 78.0
+pivot_offset = Vector2(16, 48)
+texture = ExtResource("3_88fea")
+
+[node name="Seta" type="TextureRect" parent="Palco/Espelhos/Espelho2" unique_id=1826237773]
+layout_mode = 0
+offset_left = 15.5
+offset_top = 7.0
+offset_right = 37.5
+offset_bottom = 29.0
+texture = ExtResource("5_5hkag")
+expand_mode = 1
+
+[node name="Espelho3" type="Control" parent="Palco/Espelhos" unique_id=1514171082]
+visible = false
+anchors_preset = 0
+offset_left = 383.5
+offset_top = 12.0
+offset_right = 436.5
+offset_bottom = 98.0
+
+[node name="Moldura" type="TextureRect" parent="Palco/Espelhos/Espelho3" unique_id=819284144]
+layout_mode = 0
+offset_right = 53.0
+offset_bottom = 86.0
+texture = ExtResource("6_i2x2u")
+
+[node name="Reflexo" type="TextureRect" parent="Palco/Espelhos/Espelho3" unique_id=423642913]
+modulate = Color(0.8, 0.8, 1, 0.75)
+layout_mode = 0
+offset_left = 10.5
+offset_top = 30.0
+offset_right = 42.5
+offset_bottom = 78.0
+pivot_offset = Vector2(16, 48)
+texture = ExtResource("3_88fea")
+
+[node name="Seta" type="TextureRect" parent="Palco/Espelhos/Espelho3" unique_id=1094863503]
+layout_mode = 0
+offset_left = 15.5
+offset_top = 7.0
+offset_right = 37.5
+offset_bottom = 29.0
+texture = ExtResource("5_5hkag")
+expand_mode = 1
+
+[node name="Espelho4" type="Control" parent="Palco/Espelhos" unique_id=1669379117]
+visible = false
+anchors_preset = 0
+offset_left = 503.5
+offset_top = 12.0
+offset_right = 556.5
+offset_bottom = 98.0
+
+[node name="Moldura" type="TextureRect" parent="Palco/Espelhos/Espelho4" unique_id=141524407]
+layout_mode = 0
+offset_right = 53.0
+offset_bottom = 86.0
+texture = ExtResource("6_i2x2u")
+
+[node name="Reflexo" type="TextureRect" parent="Palco/Espelhos/Espelho4" unique_id=1722300861]
+modulate = Color(0.8, 0.8, 1, 0.75)
+layout_mode = 0
+offset_left = 10.5
+offset_top = 30.0
+offset_right = 42.5
+offset_bottom = 78.0
+pivot_offset = Vector2(16, 48)
+texture = ExtResource("3_88fea")
+
+[node name="Seta" type="TextureRect" parent="Palco/Espelhos/Espelho4" unique_id=75011973]
+layout_mode = 0
+offset_left = 15.5
+offset_top = 7.0
+offset_right = 37.5
+offset_bottom = 29.0
+texture = ExtResource("5_5hkag")
+expand_mode = 1
+
+[node name="Status" type="Label" parent="." unique_id=415285545]
+layout_mode = 0
+offset_top = 214.0
+offset_right = 640.0
+offset_bottom = 236.0
+theme_override_colors/font_color = Color(0.95, 0.85, 0.6, 1)
+theme_override_font_sizes/font_size = 14
+text = "Observe..."
+horizontal_alignment = 1
+
+[node name="Passos" type="HBoxContainer" parent="." unique_id=693230880]
+layout_mode = 0
+offset_top = 236.0
+offset_right = 640.0
+offset_bottom = 262.0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="BarraTempo" type="ColorRect" parent="." unique_id=138928661]
+visible = false
+layout_mode = 0
+offset_left = 220.0
+offset_top = 268.0
+offset_right = 420.0
+offset_bottom = 272.0
+color = Color(0.2, 0.15, 0.1, 1)
+
+[node name="Preenchimento" type="ColorRect" parent="BarraTempo" unique_id=1895339287]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 4.0
+color = Color(0.9, 0.75, 0.4, 1)
+
+[node name="Ajuda" type="Label" parent="." unique_id=1207645451]
+layout_mode = 0
+offset_top = 342.0
+offset_right = 640.0
+offset_bottom = 364.0
+theme_override_colors/font_color = Color(0.6, 0.55, 0.5, 1)
+theme_override_font_sizes/font_size = 9
+text = "Repita os passos com as SETAS ou W A S D"
+horizontal_alignment = 1
+
+[node name="Provocacao" type="Label" parent="." unique_id=863088257]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 150.0
+offset_right = 163.0
+offset_bottom = 172.0
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 14
+text = "Momus: Você vai errar."
+
+[node name="Flash" type="ColorRect" parent="." unique_id=1292970578]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.8, 0, 0.1, 0)
