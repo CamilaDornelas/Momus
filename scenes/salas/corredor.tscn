@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://r65yc8ijf5ca" path="res://scripts/salas/corredor.gd" id="1"]
 [ext_resource type="Script" uid="uid://bxwhy4tny5im7" path="res://scripts/objetos/interactable.gd" id="3"]
-[ext_resource type="TileSet" path="res://art/tiles/tileset_bordas.tres" id="3_5jyfl"]
+[ext_resource type="TileSet" uid="uid://dnhnnqn07dw8o" path="res://art/tiles/tileset_bordas.tres" id="3_5jyfl"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
 [ext_resource type="TileSet" uid="uid://dbbga4fl03lyi" path="res://art/tiles/tileset_chao_salao.tres" id="6"]
 [ext_resource type="TileSet" uid="uid://d3rruxdok6rlc" path="res://art/tiles/tileset_tapete_corredor.tres" id="7"]
@@ -127,7 +127,7 @@ texture = ExtResource("14")
 offset = Vector2(0, -38.5)
 
 [node name="Armario" type="Area2D" parent="Objetos" unique_id=837559831]
-position = Vector2(420, 112)
+position = Vector2(422, 91)
 script = ExtResource("3")
 size = Vector2(72, 20)
 show_placeholder = false
@@ -143,7 +143,7 @@ set_flag = "abriu_armario"
 event_name = "armario"
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/Armario" unique_id=1074404181]
-position = Vector2(0.875013, -1.203175)
+position = Vector2(-1.5258789e-05, 2.0000038)
 scale = Vector2(0.85274005, 0.748186)
 texture = ExtResource("15")
 offset = Vector2(0, -51)
