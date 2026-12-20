@@ -3,7 +3,7 @@ extends Control
 ## O visual (título, capa, botões) está na cena menu.tscn: edite pelo editor.
 ## O texto de "Como jogar" fica aqui embaixo.
 
-const FIRST_ROOM := "res://scenes/salas/praca.tscn"
+const FIRST_ROOM := "res://scenes/salas/lado_de_fora.tscn"
 
 ## Liga/desliga o movimento do fundo (respiração do Momus, brilho vermelho e brasas).
 @export var animar_fundo := true
