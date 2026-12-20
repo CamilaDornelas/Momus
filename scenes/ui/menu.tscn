@@ -1,12 +1,128 @@
-[gd_scene format=3 uid="uid://y4sgebtol6co"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://j214hgi0nw3k" path="res://scripts/ui/menu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/ui/capa.png" id="2_c2n5p"]
+[ext_resource type="Script" path="res://scripts/ui/volume_controls.gd" id="3_w6y0u"]
 
-[node name="Menu" type="Control" unique_id=764741290]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2n5p"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.06, 0.03, 0.04, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.12, 0.12, 1)
+
+[node name="Menu" type="Control" unique_id=1418258827]
 layout_mode = 3
-anchors_preset = 15
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 script = ExtResource("1")
+
+[node name="Fundo" type="ColorRect" parent="." unique_id=1338265940]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.07, 0.02, 0.03, 1)
+
+[node name="Capa" type="TextureRect" parent="." unique_id=1201448342]
+modulate = Color(0.55, 0.5, 0.5, 1)
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_c2n5p")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Titulo" type="Label" parent="." unique_id=1912160952]
+layout_mode = 0
+offset_top = 46.0
+offset_right = 640.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(0.93, 0.85, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0.5, 0.05, 0.05, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 64
+text = "MOMUS"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="." unique_id=1898182174]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 640.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0.8, 0.3, 0.3, 1)
+theme_override_font_sizes/font_size = 14
+text = "O  C I R C O"
+horizontal_alignment = 1
+
+[node name="Frase" type="Label" parent="." unique_id=796964244]
+layout_mode = 0
+offset_top = 140.0
+offset_right = 640.0
+offset_bottom = 162.0
+theme_override_colors/font_color = Color(0.65, 0.6, 0.55, 1)
+theme_override_font_sizes/font_size = 10
+text = "\"Aqui, todo mundo tem um papel.\""
+horizontal_alignment = 1
+
+[node name="Botoes" type="VBoxContainer" parent="." unique_id=528855236]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 170.0
+offset_right = 390.0
+offset_bottom = 310.0
+theme_override_constants/separation = 6
+
+[node name="Jogar" type="Button" parent="Botoes" unique_id=1581466119]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Jogar"
+
+[node name="ComoJogar" type="Button" parent="Botoes" unique_id=59062540]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Como jogar"
+
+[node name="Opcoes" type="Button" parent="Botoes" unique_id=507485080]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Opções"
+
+[node name="Sair" type="Button" parent="Botoes" unique_id=1872465499]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Sair"
+
+[node name="Painel" type="PanelContainer" parent="." unique_id=393789680]
+visible = false
+layout_mode = 0
+offset_left = 110.0
+offset_top = 40.0
+offset_right = 530.0
+offset_bottom = 320.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c2n5p")
+
+[node name="Conteudo" type="VBoxContainer" parent="Painel" unique_id=1996713426]
+layout_mode = 2
+
+[node name="Texto" type="Label" parent="Painel/Conteudo" unique_id=1084100951]
+custom_minimum_size = Vector2(390, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Texto de Como jogar (vem do script menu.gd)"
+autowrap_mode = 3
+
+[node name="Volume" type="VBoxContainer" parent="Painel/Conteudo" unique_id=1548668358]
+layout_mode = 2
+script = ExtResource("3_w6y0u")
+
+[node name="Voltar" type="Button" parent="Painel/Conteudo" unique_id=860159043]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Voltar"
