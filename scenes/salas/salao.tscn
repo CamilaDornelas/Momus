@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dvsqc84hy3bbj" path="res://scripts/objetos/wall.gd" id="2"]
 [ext_resource type="Script" uid="uid://bxwhy4tny5im7" path="res://scripts/objetos/interactable.gd" id="3"]
 [ext_resource type="TileSet" uid="uid://dnhnnqn07dw8o" path="res://art/tiles/tileset_bordas.tres" id="3_ydlh8"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://dpjwk3dr3dvnm" path="res://scenes/player/player.tscn" id="4"]
 [ext_resource type="TileSet" uid="uid://dbbga4fl03lyi" path="res://art/tiles/tileset_chao_salao.tres" id="6"]
 [ext_resource type="Texture2D" uid="uid://c08oqxc8v1sby" path="res://art/cenario/salao/parede.png" id="7"]
 [ext_resource type="Texture2D" uid="uid://cpsqetiu1tyoj" path="res://art/cenario/salao/lamparina.png" id="8"]
@@ -234,6 +234,7 @@ position = Vector2(598, 296)
 color = Color(0.62, 0.55, 0.57, 1)
 
 [node name="Luzes" type="Node2D" parent="." unique_id=386479080]
+visible = false
 
 [node name="Lamparina1" type="PointLight2D" parent="Luzes" unique_id=409831311]
 position = Vector2(60, 40)
