@@ -189,13 +189,10 @@ script = ExtResource("3")
 size = Vector2(16, 48)
 show_placeholder = false
 hint_offset = Vector2(-12, -22)
-lines = PackedStringArray("(A passagem agora está destrancada.)", "(Lá dentro, uma criança está sentada no chão.)", "Criança: Você também veio brincar?", "Sara: Qual é o seu nome?", "(Silêncio. A criança continua sorrindo.)", "(Atrás dela, um corredor estreito leva para dentro do circo.)")
 hide_if_flag = "passagem_aberta"
 required_flag = "saida_sumiu"
 required_flag_lines = PackedStringArray("(Uma passagem estreita, escondida no canto do salão.)", "(Está trancada.)")
-set_flag = "passagem_aberta"
-go_to_scene = "res://scenes/salas/corredor.tscn"
-go_to_spawn = "do_salao"
+event_name = "passagem"
 
 [node name="SaidaCorredor" type="Area2D" parent="Objetos" unique_id=649575369]
 position = Vector2(637, 296)

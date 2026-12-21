@@ -30,6 +30,8 @@ func _on_event(event_name: String) -> void:
 			_cena_momus()
 		"portao":
 			_cena_portao()
+		"passagem":
+			_cena_passagem()
 
 
 func _cena_momus() -> void:
@@ -89,6 +91,35 @@ func _cena_portao() -> void:
 	await Dialogue.say(["(No canto direito do salão, algo faz clique.)"])
 	Game.set_objective("Encontrar outra saída.")
 	Game.unlock()
+
+
+## A passagem escondida destranca: Sara olha pela fechadura e vê uma criança.
+## As imagens e os movimentos de câmera ficam em scenes/cutscenes/fechadura.tscn.
+func _cena_passagem() -> void:
+	Game.lock()
+	Audio.play_sfx("abrir")
+	Audio.duck_music(true)
+	var cena: Node = load("res://scenes/cutscenes/fechadura.tscn").instantiate()
+	add_child(cena)
+	await cena.mostrar_sara()
+	await Dialogue.say([
+		"(A passagem agora está destrancada.)",
+		"(Sara se abaixa e olha pelo buraco da fechadura.)",
+	])
+	await cena.escurecer()
+	await cena.mostrar_vista()
+	await Dialogue.say([
+		"(Lá dentro, uma criança está sentada no chão.)",
+		"Criança: Você também veio brincar?",
+		"Sara: Qual é o seu nome?",
+		"(Silêncio. A criança continua sorrindo.)",
+		"(Atrás dela, um corredor estreito leva para dentro do circo.)",
+	])
+	await cena.fechar()
+	Audio.duck_music(false)
+	Game.set_flag("passagem_aberta")
+	Game.unlock()
+	Transition.go("res://scenes/salas/corredor.tscn", "do_salao")
 
 
 ## Pinta parede por cima da saída (tiles com colisão), fechando a passagem de baixo.
