@@ -120,7 +120,7 @@ lines = PackedStringArray("(O palco está vazio agora.)", "(As cortinas balança
 only_if_flag = "viu_momus"
 
 [node name="Crianca1" type="Area2D" parent="Objetos" unique_id=264652051]
-position = Vector2(200, 262)
+position = Vector2(222, 215)
 script = ExtResource("3")
 size = Vector2(16, 10)
 show_placeholder = false
@@ -134,7 +134,7 @@ texture = ExtResource("15")
 offset = Vector2(0, -23)
 
 [node name="Crianca2" type="Area2D" parent="Objetos" unique_id=1328659841]
-position = Vector2(445, 278)
+position = Vector2(412, 229)
 script = ExtResource("3")
 size = Vector2(16, 10)
 show_placeholder = false
@@ -148,7 +148,7 @@ texture = ExtResource("16")
 offset = Vector2(0, -23)
 
 [node name="Crianca3" type="Area2D" parent="Objetos" unique_id=711020897]
-position = Vector2(262, 214)
+position = Vector2(281, 245)
 script = ExtResource("3")
 size = Vector2(16, 10)
 show_placeholder = false
