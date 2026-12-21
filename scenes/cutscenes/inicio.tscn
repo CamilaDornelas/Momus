@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscenes/inicio.gd" id="1"]
+[ext_resource type="Texture2D" path="res://art/cutscenes/inicio_rua.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/cutscenes/inicio_circo.png" id="3"]
+
+[node name="Inicio" type="CanvasLayer"]
+layer = 25
+script = ExtResource("1")
+
+[node name="Preto" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Rua" type="Sprite2D" parent="."]
+texture_filter = 2
+texture = ExtResource("2")
+centered = false
+
+[node name="Circo" type="Sprite2D" parent="."]
+texture_filter = 2
+texture = ExtResource("3")
+centered = false
