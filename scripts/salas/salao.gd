@@ -16,6 +16,7 @@ func _on_room_start() -> void:
 	if Game.has_flag("prologo"):
 		return
 	Game.set_flag("prologo")
+	get_player().facing = Vector2.UP
 	await Dialogue.say([
 		"(Lá dentro, a música fica mais alta.)",
 		"(Sara olha em volta. As pessoas da fila não estão em lugar nenhum.)",
