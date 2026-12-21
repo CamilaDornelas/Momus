@@ -23,11 +23,17 @@ func _on_room_start() -> void:
 	if Game.has_flag("chegou_circo"):
 		return
 	Game.set_flag("chegou_circo")
-	await Dialogue.say([
-		"(Uma noite como outra qualquer. Sara está voltando para casa.)",
-		"(Mas, no terreno vazio do fim da rua, alguma coisa mudou.)",
-		"Sara: ...Música? A essa hora?",
-	])
+	# Cutscene do início: imagens em scenes/cutscenes/inicio.tscn
+	Game.lock()
+	var cena: Node = load("res://scenes/cutscenes/inicio.tscn").instantiate()
+	add_child(cena)
+	await cena.mostrar_rua()
+	await Dialogue.say(["(Uma noite como outra qualquer. Sara está voltando para casa.)"])
+	await cena.mostrar_circo()
+	await Dialogue.say(["(Mas, no terreno vazio do fim da rua, alguma coisa mudou.)"])
+	await cena.fechar()
+	Game.unlock()
+	await Dialogue.say(["Sara: ...Música? A essa hora?"])
 	Game.set_objective("Ver de onde vem a música.")
 
 
@@ -66,7 +72,11 @@ func _cena_circo() -> void:
 
 ## A fila anda: cada pessoa vai até a entrada e some. Depois a Sara vai até a porta.
 func _cena_fila() -> void:
+	var escolha: int = await Dialogue.ask("(Entrar na fila?)", ["Sim", "Ainda não"])
+	if escolha != 0:
+		return # "Ainda não": Sara pode continuar explorando
 	Game.lock()
+	await Dialogue.say(["(Sara entra no fim da fila.)"])
 	var entrada := Vector2(322, 340)
 	var fila := ["Pessoa1", "Pessoa2", "Pessoa3", "Pessoa4", "FimDaFila"]
 	var ultimo: Tween

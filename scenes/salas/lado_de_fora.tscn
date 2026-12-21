@@ -254,7 +254,6 @@ size = Vector2(14, 8)
 show_placeholder = false
 hint_offset = Vector2(0, -56)
 shadow_radius = 7.0
-lines = PackedStringArray("(Sara entra no fim da fila.)")
 required_flag = "viu_circo"
 required_flag_lines = PackedStringArray("(Ninguém responde.)", "(Todos olham para a entrada, em silêncio.)")
 event_name = "entrar_fila"
