@@ -234,7 +234,6 @@ position = Vector2(598, 296)
 color = Color(0.62, 0.55, 0.57, 1)
 
 [node name="Luzes" type="Node2D" parent="." unique_id=386479080]
-visible = false
 
 [node name="Lamparina1" type="PointLight2D" parent="Luzes" unique_id=409831311]
 position = Vector2(60, 40)
