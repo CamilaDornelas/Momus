@@ -9,6 +9,8 @@ extends Node
 ## VOLUME: há três canais (Geral, Música, Efeitos), ajustáveis no menu Opções e na pausa.
 ## As escolhas ficam salvas no computador do jogador (user://config.cfg).
 ##
+## PAUSA: a música para quando o jogo pausa e continua do mesmo ponto depois.
+##
 ## MÚSICA ABAIXA SOZINHA: quando toca um som "musical" (lista DUCK_SFX), a música de
 ## fundo abaixa enquanto ele toca e volta depois, para os sons não se misturarem.
 
@@ -35,6 +37,7 @@ func _ready() -> void:
 	_music = AudioStreamPlayer.new()
 	_music.bus = "Musica"
 	_music.volume_db = MUSIC_DB
+	_music.process_mode = Node.PROCESS_MODE_PAUSABLE # a música pausa junto com o jogo
 	add_child(_music)
 	_music.finished.connect(_on_music_finished)
 	for i in 10:
