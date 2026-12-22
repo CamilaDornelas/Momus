@@ -350,6 +350,6 @@ func _lose() -> void:
 	Transition.go(DEFEAT_SCENE)
 
 
-## Sorteia uma das risadas do Momus (audio/sfx/risada_1 e risada_2).
+## Sorteia uma das risadas do Momus (audio/sfx/risada_1 a risada_4).
 func _risada() -> String:
-	return "risada_%d" % randi_range(1, 2)
+	return "risada_%d" % randi_range(1, 4)
