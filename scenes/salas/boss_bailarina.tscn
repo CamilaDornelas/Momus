@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dblbcx0lmf6ke"]
 
-[ext_resource type="Script" path="res://scripts/salas/boss_bailarina.gd" id="1_tah48"]
-[ext_resource type="Texture2D" path="res://art/fundos/boss.png" id="2_25obx"]
-[ext_resource type="Texture2D" path="res://art/personagens/bailarina.png" id="3_88fea"]
-[ext_resource type="Texture2D" path="res://art/personagens/sara.png" id="4_c0tra"]
-[ext_resource type="Texture2D" path="res://art/ui/seta_0.png" id="5_5hkag"]
-[ext_resource type="Texture2D" path="res://art/cenario/sala_bailarina/espelho.png" id="6_i2x2u"]
+[ext_resource type="Script" uid="uid://yx4rtggc7pdm" path="res://scripts/salas/boss_bailarina.gd" id="1_tah48"]
+[ext_resource type="Texture2D" uid="uid://blotaf7546e1n" path="res://art/fundos/boss.png" id="2_25obx"]
+[ext_resource type="Texture2D" uid="uid://ihp6ou8qiokf" path="res://art/personagens/bailarina.png" id="3_88fea"]
+[ext_resource type="Texture2D" uid="uid://bg8sabvlv7dqk" path="res://art/personagens/sara.png" id="4_c0tra"]
+[ext_resource type="Texture2D" uid="uid://dfeh16umbfg7i" path="res://art/ui/seta_0.png" id="5_5hkag"]
+[ext_resource type="Texture2D" uid="uid://cjhl6uxnxdk8c" path="res://art/cenario/sala_bailarina/espelho.png" id="6_i2x2u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_76dhv"]
 atlas = ExtResource("4_c0tra")
@@ -13,7 +13,7 @@ region = Rect2(0, 144, 32, 48)
 
 [node name="BossBailarina" type="Control" unique_id=1309809816]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("1_tah48")
