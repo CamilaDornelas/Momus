@@ -2,7 +2,7 @@ extends Room
 ## ÁREA 1 - CORREDOR DE SERVIÇO
 ## Puzzle: o desenho infantil mostra a ORDEM dos símbolos (estrela, lua, coração, coroa).
 ## Cada símbolo, espalhado pela sala, tem um número ao lado. A senha da caixa é 3-7-1-5.
-## Caixa -> Chave pequena -> Armário -> Sapatilha + Fotografia -> abre a porta da Bailarina.
+## Caixa -> Chave pequena -> Armário -> Sapatilha -> abre a porta da Bailarina.
 
 const SENHA := [3, 7, 1, 5]
 
@@ -49,18 +49,50 @@ func _abrir_caixa() -> void:
 	Audio.play_sfx("item")
 	await Dialogue.say(["(Você pegou: Chave pequena.)"])
 
-	# Susto: uma criança aparece atrás da Sara
+	# Susto: uma criança aparece atrás da Sara, sussurra, e some quando ela se vira
 	var player := get_player()
-	crianca_susto.global_position = player.global_position + Vector2(0, 30)
+	player.facing = Vector2.UP # Sara olhando para a caixa
+	crianca_susto.global_position = player.global_position + Vector2(0, 36)
 	crianca_susto.show()
-	Audio.play_sfx("susto")
+	await get_tree().create_timer(0.8).timeout
 	await Dialogue.say(["???: Você também acha que está ruim?"])
-	await Transition.fade_out(0.1)
+	player.facing = Vector2.DOWN # Sara se vira
+	await _jumpscare()
 	crianca_susto.hide()
-	await Transition.fade_in(0.3)
+	await Transition.fade_in(0.5)
 	await Dialogue.say([
 		"(Quando Sara se vira, não há ninguém ali.)",
 		"Sara: ...Uma chave. Mas ela é pequena demais para uma porta.",
 	])
 	Game.set_objective("Descobrir o que a chave pequena abre.")
 	Game.unlock()
+
+
+## O rosto da criança aparece grande na tela por um instante, com som, tela vermelha
+## e tremida, e tudo fica preto. Usa o próprio sprite da criança (só a cabeça).
+func _jumpscare() -> void:
+	Audio.play_sfx("susto", 1.0, 4.0)
+	var camada := CanvasLayer.new()
+	camada.layer = 40
+	add_child(camada)
+	var vermelho := ColorRect.new()
+	vermelho.color = Color(0.45, 0.0, 0.02, 0.55)
+	vermelho.set_anchors_preset(Control.PRESET_FULL_RECT)
+	camada.add_child(vermelho)
+	var cabeca := AtlasTexture.new()
+	cabeca.atlas = crianca_susto.texture
+	cabeca.region = Rect2(4, 0, 24, 24)
+	var rosto := TextureRect.new()
+	rosto.texture = cabeca
+	rosto.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	rosto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rosto.stretch_mode = TextureRect.STRETCH_SCALE
+	rosto.size = Vector2(312, 312)
+	rosto.modulate = Color(1.0, 0.8, 0.8)
+	camada.add_child(rosto)
+	var centro := Vector2(164, 30)
+	for i in 10:
+		rosto.position = centro + Vector2(randf_range(-7, 7), randf_range(-5, 5))
+		await get_tree().create_timer(0.035).timeout
+	await Transition.fade_out(0.06)
+	camada.queue_free()
