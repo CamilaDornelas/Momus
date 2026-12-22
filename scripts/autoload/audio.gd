@@ -2,7 +2,7 @@ extends Node
 ## ÁUDIO (autoload "Audio")
 ## Toca músicas e efeitos pelo NOME do arquivo, sem extensão.
 ##   Audio.play_music("circo")   -> procura res://audio/musica/circo.ogg / .wav / .mp3
-##   Audio.play_sfx("porta")     -> procura res://audio/sfx/porta.ogg / .wav / .mp3
+##   Audio.play_sfx("passo")     -> procura res://audio/sfx/passo.ogg / .wav / .mp3
 ## Para trocar um som, basta colocar um arquivo com o MESMO nome na pasta
 ## (pode apagar o .wav provisório e colocar um .ogg com o mesmo nome).
 ##

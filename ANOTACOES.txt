@@ -1,0 +1,43 @@
+MOMUS - O CIRCO (demo) - projeto Godot 4.8
+
+COMO ABRIR
+1. Baixe o Godot 4.8 (versão normal, não a .NET) em godotengine.org/download
+2. Abra o Godot > "Importar" > escolha o arquivo project.godot desta pasta
+3. Aperte F5 (ou o botão ▶ no canto superior direito) para jogar
+
+ORDEM DO JOGO
+Menu -> Lado de fora (cutscene da rua + fila) -> Salão (Momus no palco,
+passagem com a cutscene da fechadura) -> Corredor (puzzle da senha) ->
+Sala da Bailarina (diário) -> Boss da Bailarina -> Fim da demo (ou Game over, se perder)
+
+ONDE FICA CADA COISA
+scenes/salas/       -> as salas (lado_de_fora, salao, corredor, sala_bailarina, boss_bailarina)
+scripts/salas/      -> o script de cada sala (cenas com falas, luz, música). room.gd é a base de todas
+scenes/cutscenes/   -> cutscenes com imagens (inicio e fechadura); imagens em art/cutscenes/
+scenes/historia/    -> game_over.tscn (serve para qualquer fase) e fim_da_demo.tscn
+scripts/historia/   -> os scripts dessas telas, com as falas de cada uma
+scenes/player/      -> a Sara
+scripts/autoload/   -> sistemas do jogo inteiro: Game (flags, itens, autoestima), Audio,
+                       Dialogue (falas e escolhas), Hud, Transition, Atmosfera (poeira e vinheta)
+art/personagens/    -> sara.png (4 colunas x 4 linhas, quadros 32x48:
+                       linha 1 baixo, 2 esquerda, 3 direita, 4 cima), crianças, bailarina, momus
+art/cenario/        -> objetos de cada sala;  art/tiles/ -> tilesets (chão, bordas com colisão)
+audio/musica/  audio/sfx/ -> sons, chamados pelo NOME do arquivo (pode trocar mantendo o nome)
+aseprite_fontes/    -> arquivos .aseprite originais (o Godot ignora esta pasta)
+CREDITOS.md         -> créditos e licenças de tudo que veio de fora
+
+FALAS
+- Falas de examinar objetos: clique no objeto na cena e edite "Lines" no Inspetor.
+- Cenas maiores (luz, música, personagem aparecendo): no script da sala, em _on_event().
+- O que acontece ao vencer ou perder cada boss: no script dele (boss_bailarina.gd, _win() e _lose()).
+- Falas do game over e do fim da demo: scripts/historia/game_over.gd e fim_da_demo.gd.
+- Escolha com opções:  var r: int = await Dialogue.ask("(Pergunta?)", ["Sim", "Não"])
+
+PAREDES
+As bordas das salas são tiles com colisão (camada "Bordas"). Onde tem parede pintada,
+a Sara não passa. Caixas azuis (StaticBody) só onde precisa bloquear um objeto, como o palco.
+
+NOVA FASE
+1. Duplique uma sala (ex.: corredor.tscn) e crie um script que comece com "extends Room".
+2. Ligue as salas por um objeto com "Go To Scene" e "Go To Spawn" (nó dentro de "Spawns").
+3. No boss: ao perder, chame Game.game_over(scene_file_path); ao vencer, vá para a próxima sala.
