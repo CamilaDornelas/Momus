@@ -1,7 +1,6 @@
 @tool
 extends StaticBody2D
-## PAREDE INVISÍVEL - só colisão. O visual vem da imagem de fundo da sala ("Fundo").
-## No editor aparece como um retângulo azul para você posicionar.
+## Parede invisível (só colisão).
 
 @export var size: Vector2 = Vector2(32, 32):
 	set(v):

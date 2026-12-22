@@ -1,7 +1,6 @@
 class_name VolumeControls
 extends VBoxContainer
-## Três barras de volume (Geral, Música, Efeitos). Usado no menu Opções e na pausa.
-## Mouse: arraste. Teclado: ↑ ↓ escolhe a barra, ← → muda o volume.
+## Barras de volume (Geral, Música, Efeitos).
 
 const CHANNELS := [["geral", "Volume geral"], ["musica", "Música"], ["efeitos", "Efeitos sonoros"]]
 

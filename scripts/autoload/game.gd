@@ -1,11 +1,5 @@
 extends Node
-## ESTADO DO JOGO (autoload "Game")
-## Guarda tudo o que precisa sobreviver à troca de salas:
-##  - flags: coisas que já aconteceram (ex.: "viu_momus")
-##  - itens do inventário
-##  - autoestima da Sara
-##  - objetivo atual (aparece no HUD)
-## Também cria os controles (teclas) do jogo.
+## Estado do jogo: flags, itens, autoestima, objetivo e controles.
 
 signal event_triggered(event_name: String)
 signal flags_changed
@@ -19,7 +13,7 @@ var items: Array[String] = []
 var autoestima: int = AUTOESTIMA_MAX
 var next_spawn: String = ""
 var objective: String = ""
-var tentar_de_novo: String = "" ## fase para onde o "Tentar de novo" do game over volta
+var tentar_de_novo: String = ""
 var _lock_count: int = 0
 
 
@@ -29,14 +23,12 @@ const FONT_PATH := "res://fonts/CrimsonText-SemiBold.ttf"
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_input()
-	# fonte do jogo inteiro (menus, diálogos, HUD)
 	if ResourceLoader.exists(FONT_PATH):
 		var f: Font = load(FONT_PATH)
 		ThemeDB.fallback_font = f
 		ThemeDB.get_default_theme().default_font = f
 
 
-## Zera tudo para começar um jogo novo.
 func new_game() -> void:
 	flags.clear()
 	items.clear()
@@ -49,7 +41,6 @@ func new_game() -> void:
 	autoestima_changed.emit(autoestima)
 
 
-# ---------- Travar controle (durante diálogos e cenas) ----------
 func lock() -> void:
 	_lock_count += 1
 
@@ -66,7 +57,6 @@ func is_locked() -> bool:
 	return _lock_count > 0
 
 
-# ---------- Flags ----------
 func has_flag(flag: String) -> bool:
 	return flag == "" or flags.get(flag, false)
 
@@ -78,7 +68,6 @@ func set_flag(flag: String) -> void:
 	flags_changed.emit()
 
 
-# ---------- Itens ----------
 func has_item(item: String) -> bool:
 	return item in items
 
@@ -94,7 +83,6 @@ func remove_item(item: String) -> void:
 	items_changed.emit()
 
 
-# ---------- Objetivo e autoestima ----------
 func set_objective(text: String) -> void:
 	objective = text
 	Hud.set_objective(text)
@@ -105,7 +93,7 @@ func change_autoestima(delta: int) -> void:
 	autoestima_changed.emit(autoestima)
 
 
-## Game over: guarda a fase atual (para o "Tentar de novo") e abre a tela.
+## Abre o game over; "Tentar de novo" volta para fase_atual.
 func game_over(fase_atual: String) -> void:
 	tentar_de_novo = fase_atual
 	Transition.go("res://scenes/historia/game_over.tscn")
@@ -116,12 +104,10 @@ func reset_autoestima() -> void:
 	autoestima_changed.emit(autoestima)
 
 
-## Avisa a sala atual que algo aconteceu (ex.: "momus_palco").
 func trigger(event_name: String) -> void:
 	event_triggered.emit(event_name)
 
 
-# ---------- Controles ----------
 func _setup_input() -> void:
 	_add_action("move_up", [KEY_W, KEY_UP])
 	_add_action("move_down", [KEY_S, KEY_DOWN])

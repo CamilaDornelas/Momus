@@ -1,16 +1,6 @@
 extends Control
-## BOSS 1 - A BAILARINA (dança de setas)
-## A Bailarina mostra uma sequência de passos; o jogador repete com as setas / WASD.
-## Fases:
-##   Rodadas 1-2: sequência simples, cada vez maior.
-##   Rodadas 3-4: espelhos criam cópias. Só o espelho que BRILHA primeiro é o verdadeiro.
-##   Rodadas 4-5: Momus provoca durante a vez do jogador.
-## Cada erro (ou tempo esgotado) tira AUTOESTIMA. Se zerar -> game over.
-## Vencer as 5 rodadas -> vitória.
-## A conversa da vitória e a frase da derrota ficam aqui embaixo, em _win() e _lose().
-## Depois: vitória -> fim da demo; derrota -> game over (tela comum a todas as fases).
-##
-## Para deixar mais fácil/difícil, mexa em ROUNDS, ERROR_DAMAGE e TIME_PER_STEP.
+## Boss da Bailarina: repetir sequências de setas.
+## Dificuldade: ROUNDS, ERROR_DAMAGE e TIME_PER_STEP.
 
 const ROUNDS := [
 	{"len": 3, "show": 0.80, "mirror": false, "taunt": false},
@@ -45,7 +35,6 @@ var _spin_frames: Array[Texture2D] = []
 var _spin_i := 0
 var _momus_tex: Texture2D
 
-# Partes da tela: ficam na cena (boss_bailarina.tscn). Para mudar de lugar, arraste no editor.
 @onready var _stage: Control = $Palco
 @onready var _bailarina: TextureRect = $Palco/Bailarina
 @onready var _big_arrow: TextureRect = $Palco/SetaGrande
@@ -59,12 +48,12 @@ var _mirrors: Array[Control] = []
 var _mirror_arrows: Array[TextureRect] = []
 var _mirror_dancers: Array[TextureRect] = []
 
-signal frame_tick ## emitido a cada quadro (para quando o jogo pausar, o boss pausar junto)
+signal frame_tick
 
 var _pending := -1
 var _accepting := false
 var _last_delta := 0.0
-var current_seq: Array = [] ## sequência certa da rodada atual (útil para testes)
+var current_seq: Array = []
 
 
 func _ready() -> void:
@@ -79,7 +68,6 @@ func _ready() -> void:
 		at.region = Rect2(i * 50, 0, 50, 48)
 		_spin_frames.append(at)
 	_momus_tex = load("res://art/personagens/momus.png")
-	# espelhos: cada filho de Palco/Espelhos (Espelho1, Espelho2...) tem Moldura, Reflexo e Seta
 	for m in $Palco/Espelhos.get_children():
 		_mirrors.append(m)
 		_mirror_dancers.append(m.get_node("Reflexo"))
@@ -95,14 +83,12 @@ func _ready() -> void:
 	_start.call_deferred()
 
 
-# ---------------------------------------------------------------- tempo (respeita a pausa)
 func _process(delta: float) -> void:
 	_last_delta = delta
 	frame_tick.emit()
 
 
-## Espera X segundos usando um Timer filho desta cena:
-## para quando o jogo é pausado e some junto se a cena for fechada (ex.: voltar ao menu).
+## Espera respeitando a pausa.
 func _wait(seconds: float) -> void:
 	var tm := Timer.new()
 	tm.one_shot = true
@@ -113,7 +99,6 @@ func _wait(seconds: float) -> void:
 	tm.queue_free()
 
 
-# ---------------------------------------------------------------- fluxo do boss
 func _start() -> void:
 	if not Game.has_flag("boss_intro"):
 		Game.set_flag("boss_intro")
@@ -197,7 +182,7 @@ func _play_round(_i: int, r: Dictionary) -> bool:
 		for m in _mirrors.size():
 			_mirror_arrows[m].texture = null
 			_mirrors[m].get_child(0).modulate = Color.WHITE
-		# o espelho verdadeiro brilha primeiro
+		# O espelho verdadeiro brilha primeiro.
 		Audio.play_sfx("espelho_brilha")
 		_mirrors[real].get_child(0).modulate = Color(2.2, 1.8, 0.9)
 		await _wait(0.45)
@@ -225,7 +210,6 @@ func _play_round(_i: int, r: Dictionary) -> bool:
 			_bailarina.texture = _bailarina_tex
 			await _wait(0.12)
 
-	# vez do jogador
 	_status.text = "Sua vez!"
 	var limit := TIME_PER_STEP * n + 1.5
 	var t := 0.0
@@ -278,7 +262,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 
 
-# ---------------------------------------------------------------- efeitos
 func _clear_slots(n: int) -> void:
 	for c in _slots.get_children():
 		c.queue_free()
@@ -305,7 +288,6 @@ func _pop(node: Control) -> void:
 
 func _show_taunt() -> void:
 	_taunt.text = "Momus: " + TAUNTS.pick_random()
-	# só nas laterais, para não cobrir a Bailarina nem as setas
 	var w := _taunt.get_minimum_size().x
 	var lado_esq := randf() < 0.5
 	var x := randf_range(12, 40) if lado_esq else 640.0 - w - randf_range(12, 40)
@@ -353,7 +335,7 @@ func _win() -> void:
 		"(Em algum lugar do circo, Momus está rindo.)",
 	])
 	Game.unlock()
-	# Quando existir a próxima fase, troque FIM_DA_DEMO pela próxima sala.
+	# Com a próxima fase pronta, troque FIM_DA_DEMO pela próxima sala.
 	Transition.go(FIM_DA_DEMO)
 
 
@@ -365,6 +347,5 @@ func _lose() -> void:
 	Game.game_over(scene_file_path)
 
 
-## Sorteia uma das risadas do Momus (audio/sfx/risada_momus_1 a risada_momus_4).
 func _risada() -> String:
 	return "risada_momus_%d" % randi_range(1, 4)

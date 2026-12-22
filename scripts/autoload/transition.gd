@@ -1,8 +1,5 @@
 extends CanvasLayer
-## TRANSIÇÃO (autoload "Transition")
-## Escurece a tela e troca de cena:
-##   Transition.go("res://scenes/salas/corredor.tscn", "do_salao")
-## O segundo parâmetro é o nome do Marker2D (dentro de "Spawns") onde a Sara aparece.
+## Escurece a tela e troca de cena: Transition.go(cena, spawn).
 
 var _rect: ColorRect
 var _going := false
@@ -39,7 +36,7 @@ func go(scene_path: String, spawn: String = "") -> void:
 	Game.next_spawn = spawn
 	await fade_out()
 	get_tree().paused = false
-	Game.reset_lock() # zera ANTES de trocar, para não destravar diálogos da sala nova
+	Game.reset_lock() # antes de trocar de cena
 	Dialogue.cancel()
 	Audio.duck_music(false)
 	get_tree().change_scene_to_file(scene_path)

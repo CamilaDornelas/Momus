@@ -1,15 +1,12 @@
 extends TelaHistoria
-## GAME OVER (serve para qualquer fase)
-## Cutscene com 5 imagens (art/cutscenes/game_over_1 a 5) e as falas de cada uma.
-## Depois aparece o título. "Tentar de novo" volta para a fase onde a Sara perdeu
-## (guardada em Game.tentar_de_novo pela própria fase).
+## Game over com cutscene. "Tentar de novo" volta para Game.tentar_de_novo.
 
 const FOTOS := [
-	preload("res://art/cutscenes/game_over_1.png"), # Sara no palco, Momus no escuro
-	preload("res://art/cutscenes/game_over_2.png"), # Sara sorrindo
-	preload("res://art/cutscenes/game_over_3.png"), # a mão do Momus
-	preload("res://art/cutscenes/game_over_4.png"), # ela aceita
-	preload("res://art/cutscenes/game_over_5.png"), # Sara com roupa de circo
+	preload("res://art/cutscenes/game_over_1.png"),
+	preload("res://art/cutscenes/game_over_2.png"),
+	preload("res://art/cutscenes/game_over_3.png"),
+	preload("res://art/cutscenes/game_over_4.png"),
+	preload("res://art/cutscenes/game_over_5.png"),
 ]
 
 @onready var foto: TextureRect = $Foto
@@ -39,7 +36,7 @@ func _cena() -> void:
 
 	if pulou:
 		return
-	# Última imagem: começa quase escura e vai clareando aos poucos.
+	# A última imagem clareia aos poucos.
 	await _esconder()
 	foto.texture = FOTOS[4]
 	foto.modulate = Color(0.05, 0.05, 0.05, 1.0)
@@ -57,7 +54,6 @@ func _cena() -> void:
 	await _esconder()
 
 
-## Troca para a imagem 'i' (a anterior escurece e a nova aparece).
 func _mostrar(i: int) -> void:
 	if pulou:
 		return
@@ -77,7 +73,6 @@ func _esconder() -> void:
 	await tw.finished
 
 
-## Ao pular: a imagem some na hora.
 func _ao_pular() -> void:
 	foto.hide()
 

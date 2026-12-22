@@ -1,9 +1,5 @@
 extends CanvasLayer
-## CUTSCENE DO INÍCIO (usada no lado de fora, quando o jogo começa)
-##   1. Sara voltando para casa pela rua (inicio_rua.png)
-##   2. De costas, ela vê o circo no fim da rua (inicio_circo.png)
-## As falas ficam no lado_de_fora.gd, entre as etapas.
-## Para trocar as imagens: substitua os arquivos em art/cutscenes/ (mesmo nome).
+## Cutscene da rua (início). As falas ficam no lado_de_fora.gd.
 
 const TELA := Vector2(640, 360)
 
@@ -11,7 +7,7 @@ const TELA := Vector2(640, 360)
 @onready var rua: Sprite2D = $Rua
 @onready var circo: Sprite2D = $Circo
 
-var _tremer: Sprite2D = null ## a imagem que está com a luz tremendo
+var _tremer: Sprite2D = null
 var _brilho := 1.0
 var _tempo := 0.0
 
@@ -19,7 +15,7 @@ var _tempo := 0.0
 func _ready() -> void:
 	rua.hide()
 	circo.hide()
-	preto.modulate.a = 1.0 # começa preto, para não aparecer a sala antes
+	preto.modulate.a = 1.0
 
 
 func _process(delta: float) -> void:
@@ -32,12 +28,10 @@ func _process(delta: float) -> void:
 	_tremer.modulate = Color(_brilho, _brilho * 0.98, _brilho * 0.95, _tremer.modulate.a)
 
 
-## Etapa 1: a rua aparece, com a câmera chegando bem devagar.
 func mostrar_rua() -> void:
 	await _aparecer(rua, Vector2(640, 357), Vector2(560, 330))
 
 
-## Etapa 2: a rua some e aparece a Sara de costas vendo o circo.
 func mostrar_circo() -> void:
 	var tw := create_tween()
 	tw.tween_property(rua, "modulate:a", 0.0, 0.8)
@@ -47,7 +41,6 @@ func mostrar_circo() -> void:
 	await _aparecer(circo, Vector2(640, 360), Vector2(700, 300))
 
 
-## Fim: a imagem some e o jogo aparece.
 func fechar() -> void:
 	var tw := create_tween()
 	tw.tween_property(circo, "modulate:a", 0.0, 0.8)
@@ -69,7 +62,7 @@ func _aparecer(s: Sprite2D, foco_inicio: Vector2, foco_fim: Vector2) -> void:
 	await fade.finished
 
 
-## O ponto 'foco' da imagem vai para o centro da tela, sem mostrar borda vazia.
+## Centraliza o ponto 'foco' da imagem na tela, sem mostrar borda vazia.
 func _ver(s: Sprite2D, foco: Vector2, escala: float) -> void:
 	s.scale = Vector2(escala, escala)
 	var tam := s.texture.get_size() * escala

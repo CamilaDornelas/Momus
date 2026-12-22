@@ -1,7 +1,5 @@
 extends Room
-## ÁREA 2 - SALA DA BAILARINA
-## Espelhos estranhos, caixa de música, diário. Depois de ler o diário,
-## falar com a Bailarina inicia o boss.
+## Sala da Bailarina: ler o diário libera a conversa que inicia o boss.
 
 const BOSS_SCENE := "res://scenes/salas/boss_bailarina.tscn"
 const RODANDO := preload("res://art/personagens/bailarina_rodando.png")
@@ -24,7 +22,7 @@ func _on_room_start() -> void:
 	Game.set_objective("Investigar a sala da Bailarina.")
 
 
-## A Bailarina gira usando os 4 quadros de bailarina_rodando.png (50x48 cada).
+## Animação de giro (4 quadros de 50x48).
 func _start_dance() -> void:
 	bailarina_sprite.texture = RODANDO
 	bailarina_sprite.hframes = 4

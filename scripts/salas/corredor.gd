@@ -1,8 +1,5 @@
 extends Room
-## ÁREA 1 - CORREDOR DE SERVIÇO
-## Puzzle: o desenho infantil mostra a ORDEM dos símbolos (estrela, lua, coração, coroa).
-## Cada símbolo, espalhado pela sala, tem um número ao lado. A senha da caixa é 3-7-1-5.
-## Caixa -> Chave pequena -> Armário -> Sapatilha -> abre a porta da Bailarina.
+## Corredor: senha 3-7-1-5 -> chave -> armário -> sapatilha -> sala da Bailarina.
 
 const SENHA := [3, 7, 1, 5]
 
@@ -49,14 +46,14 @@ func _abrir_caixa() -> void:
 	Audio.play_sfx("pegar_item")
 	await Dialogue.say(["(Você pegou: Chave pequena.)"])
 
-	# Susto: uma criança aparece atrás da Sara, sussurra, e some quando ela se vira
+	# Susto: a criança aparece atrás da Sara e some quando ela se vira.
 	var player := get_player()
-	player.facing = Vector2.UP # Sara olhando para a caixa
+	player.facing = Vector2.UP
 	crianca_susto.global_position = player.global_position + Vector2(0, 36)
 	crianca_susto.show()
 	await get_tree().create_timer(0.8).timeout
 	await Dialogue.say(["???: Você também acha que está ruim?"])
-	player.facing = Vector2.DOWN # Sara se vira
+	player.facing = Vector2.DOWN
 	await _jumpscare()
 	crianca_susto.hide()
 	await Transition.fade_in(0.5)
@@ -68,8 +65,7 @@ func _abrir_caixa() -> void:
 	Game.unlock()
 
 
-## O rosto da criança aparece grande na tela por um instante, com som, tela vermelha
-## e tremida, e tudo fica preto. Usa o próprio sprite da criança (só a cabeça).
+## Rosto da criança em tela cheia, com grito e tela tremendo.
 func _jumpscare() -> void:
 	Audio.play_sfx("grito_crianca")
 	var camada := CanvasLayer.new()

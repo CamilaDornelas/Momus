@@ -1,10 +1,5 @@
 extends CanvasLayer
-## HUD (autoload "Hud") - a cena fica em scenes/ui/hud.tscn
-## Mostra: objetivo atual, itens, barra de autoestima (no boss) e o menu de pausa (Esc).
-## O VISUAL (posições, cores, textos, tamanhos) se edita na cena, pelo editor:
-##   HUD/Objetivo, HUD/Itens, HUD/Autoestima  -> o que aparece durante o jogo
-##   Pausa                                    -> a tela de pausa (Esc)
-## Aqui fica só o funcionamento.
+## HUD e pausa. O visual fica em scenes/ui/hud.tscn.
 
 const MENU_SCENE := "res://scenes/ui/menu.tscn"
 
@@ -37,8 +32,6 @@ func show_hud(value: bool) -> void:
 	_refresh_items()
 
 
-## Mostra ou esconde a barra de autoestima.
-## A posição dela é a do nó HUD/Autoestima na cena hud.tscn (topo, centralizada).
 func show_autoestima(value: bool) -> void:
 	_auto_box.visible = value
 	_auto_bar.value = Game.autoestima

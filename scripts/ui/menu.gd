@@ -1,11 +1,9 @@
 extends Control
-## MENU PRINCIPAL
-## O visual (título, capa, botões) está na cena menu.tscn: edite pelo editor.
-## O texto de "Como jogar" fica aqui embaixo.
+## Menu principal. O visual fica em menu.tscn.
 
 const FIRST_ROOM := "res://scenes/salas/lado_de_fora.tscn"
 
-## Liga/desliga o movimento do fundo (respiração do Momus, brilho vermelho e brasas).
+## Liga ou desliga a animação do fundo.
 @export var animar_fundo := true
 
 const COMO_JOGAR := """ANDAR: W A S D ou setas
@@ -21,7 +19,6 @@ Cada erro diminui a AUTOESTIMA da Sara.
 Se ela chegar a zero... Momus vence."""
 
 
-# Partes da tela: ficam na cena (menu.tscn). Para mudar de lugar ou de cor, mexa no editor.
 @onready var _buttons: VBoxContainer = $Botoes
 @onready var _panel: PanelContainer = $Painel
 @onready var _panel_text: Label = $Painel/Conteudo/Texto
@@ -57,7 +54,6 @@ func _show_panel(text: String) -> void:
 	_back.grab_focus()
 
 
-## Ajusta o tamanho do painel ao conteúdo e centraliza na tela.
 func _fit_panel(width: float) -> void:
 	_panel.size = Vector2(width, 0)
 	_panel.reset_size()
@@ -93,8 +89,7 @@ func _on_play() -> void:
 	Transition.go(FIRST_ROOM, "inicio")
 
 
-## Momus "respira" (a capa cresce bem pouco) e o brilho vermelho atrás dele pulsa.
-## Os pontos de origem e tamanhos ficam nos nós Capa, Brilho e Brasas da cena.
+## Animação do fundo: Momus respirando e brilho pulsando.
 func _animar_fundo() -> void:
 	$Brasas.emitting = animar_fundo
 	if not animar_fundo:

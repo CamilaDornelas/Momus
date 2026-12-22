@@ -1,10 +1,5 @@
 extends Room
-## LADO DE FORA - COMEÇO DO JOGO
-## 1. Sara está voltando para casa, de noite.
-## 2. Ao se aproximar, a câmera sobe e mostra o circo inteiro e a placa MOMUS.
-## 3. Ela entra no fim da fila: a fila anda, as pessoas somem pela entrada,
-##    a Sara caminha até a porta e entra -> Salão (dentro do circo).
-## A câmera segue a Sara porque a sala é mais alta que a tela.
+## Lado de fora: começo do jogo, a câmera segue a Sara.
 
 @onready var camera: Camera2D = $Camera
 var _seguindo := true
@@ -23,7 +18,6 @@ func _on_room_start() -> void:
 	if Game.has_flag("chegou_circo"):
 		return
 	Game.set_flag("chegou_circo")
-	# Cutscene do início: imagens em scenes/cutscenes/inicio.tscn
 	Game.lock()
 	var cena: Node = load("res://scenes/cutscenes/inicio.tscn").instantiate()
 	add_child(cena)
@@ -45,7 +39,6 @@ func _on_event(event_name: String) -> void:
 			_cena_fila()
 
 
-## A câmera sobe devagar e mostra o circo inteiro.
 func _cena_circo() -> void:
 	Game.lock()
 	Game.set_flag("viu_circo")
@@ -70,11 +63,11 @@ func _cena_circo() -> void:
 	Game.unlock()
 
 
-## A fila anda: cada pessoa vai até a entrada e some. Depois a Sara vai até a porta.
+## A fila entra no circo e a Sara vai até a porta.
 func _cena_fila() -> void:
 	var escolha: int = await Dialogue.ask("(Entrar na fila?)", ["Sim", "Ainda não"])
 	if escolha != 0:
-		return # "Ainda não": Sara pode continuar explorando
+		return
 	Game.lock()
 	await Dialogue.say(["(Sara entra no fim da fila.)"])
 	var entrada := Vector2(322, 340)
@@ -87,7 +80,7 @@ func _cena_fila() -> void:
 		ultimo.tween_property(pessoa, "position", entrada, tempo)
 		ultimo.tween_property(pessoa, "modulate:a", 0.0, 0.4)
 		ultimo.tween_callback(pessoa.hide)
-		ultimo.tween_callback(pessoa.set_position.bind(Vector2(-200, -200))) # tira do caminho
+		ultimo.tween_callback(pessoa.set_position.bind(Vector2(-200, -200)))
 		await get_tree().create_timer(0.7).timeout
 	await ultimo.finished
 	await _andar_ate(Vector2(entrada.x, get_player().global_position.y))
@@ -98,7 +91,6 @@ func _cena_fila() -> void:
 	Transition.go("res://scenes/salas/salao.tscn", "inicio")
 
 
-## Faz a Sara andar sozinha até um ponto (com animação de caminhada).
 func _andar_ate(alvo: Vector2) -> void:
 	var p := get_player()
 	var limite := 6.0

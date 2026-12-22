@@ -1,15 +1,7 @@
 @tool
 class_name Interactable
 extends Area2D
-## OBJETO INTERATIVO - serve para quase tudo: objetos, personagens, portas e gatilhos.
-## Tudo é configurado no Inspetor, sem programar:
-##
-##  Falas ............ o que aparece quando a Sara interage (1ª vez / próximas vezes)
-##  Aparece/Some ..... só existe se uma flag estiver ativa / some quando outra flag ativar
-##  Requisitos ....... exige uma flag ou um item antes de funcionar
-##  Resultado ........ dá itens, ativa uma flag, avisa a sala (evento), troca de cena
-##
-## Para pôr arte: adicione um Sprite2D como filho e desmarque "show_placeholder".
+## Objeto interativo, configurado pelo Inspetor (falas, requisitos e resultado).
 
 @export var size: Vector2 = Vector2(24, 24):
 	set(v):

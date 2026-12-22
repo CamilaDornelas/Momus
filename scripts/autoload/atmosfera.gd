@@ -1,7 +1,5 @@
 extends CanvasLayer
-## ATMOSFERA (autoload "Atmosfera")
-## Vinheta (cantos escuros), granulado de filme e poeira flutuando por cima do jogo.
-## Atmosfera.set_enabled(false) desliga tudo.
+## Vinheta, granulado e poeira por cima do jogo.
 
 const SHADER := """
 shader_type canvas_item;

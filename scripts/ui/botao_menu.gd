@@ -1,16 +1,12 @@
 extends Button
-## BOTÃO DO MENU
-## Botão só de texto, alinhado à esquerda: ao passar o mouse (ou ao selecionar
-## pelo teclado/controle) o texto clareia, anda um pouco para a direita e um fio
-## vermelho se estica embaixo dele, como um fio de marionete.
-## Cores e deslocamento podem ser trocados no Inspetor.
+## Botão do menu: ao selecionar, o texto anda e um fio vermelho aparece.
 
 @export var cor_normal := Color(0.79, 0.72, 0.61, 1)
 @export var cor_destaque := Color(1.0, 0.96, 0.86, 1)
 @export var cor_fio := Color(0.64, 0.09, 0.16, 1)
 @export var deslocamento := 5.0
 
-var _fio := 0.0  # 0 a 1: quanto do fio está desenhado e quanto o texto andou
+var _fio := 0.0
 var _estilo := StyleBoxEmpty.new()
 var _tween: Tween
 

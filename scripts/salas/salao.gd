@@ -1,9 +1,5 @@
 extends Room
-## SALÃO CENTRAL - PRÓLOGO
-## 1. Sara entra no circo (vindo do Lado de fora).
-## 2. Ao chegar perto do palco, Momus aparece ("Temos uma nova convidada").
-## 3. Ela tenta sair: o portão virou parede.
-## 4. A passagem escondida no canto direito (que estava trancada) destranca -> Corredor.
+## Salão: Momus no palco, portão vira parede e passagem para o corredor.
 
 @onready var momus: Sprite2D = $Objetos/Momus
 @onready var luz: CanvasModulate = $Luz
@@ -45,7 +41,7 @@ func _cena_momus() -> void:
 	Audio.play_music("momus")
 	momus.modulate.a = 0.0
 	momus.show()
-	$Luzes/Lamparina2.base_energy = 1.6 # holofote no palco
+	$Luzes/Lamparina2.base_energy = 1.6
 	var tw2 := create_tween()
 	tw2.tween_property(momus, "modulate:a", 1.0, 1.0)
 	await tw2.finished
@@ -94,8 +90,7 @@ func _cena_portao() -> void:
 	Game.unlock()
 
 
-## A passagem escondida destranca: Sara olha pela fechadura e vê uma criança.
-## As imagens e os movimentos de câmera ficam em scenes/cutscenes/fechadura.tscn.
+## Cutscene da fechadura.
 func _cena_passagem() -> void:
 	Game.lock()
 	Audio.play_sfx("destrancar")
@@ -123,7 +118,7 @@ func _cena_passagem() -> void:
 	Transition.go("res://scenes/salas/corredor.tscn", "do_salao")
 
 
-## Pinta parede por cima da saída (tiles com colisão), fechando a passagem de baixo.
+## Fecha a saída pintando tiles de parede.
 func _fechar_saida() -> void:
 	var bordas: TileMapLayer = $Bordas
 	for x in range(17, 23):

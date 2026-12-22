@@ -1,8 +1,6 @@
 class_name ComboLock
 extends CanvasLayer
-## CADEADO DE 4 NÚMEROS (puzzle da Área 1)
-## Uso:  var ok: bool = await ComboLock.open(self, [3, 7, 1, 5])
-##  ← →  escolhe o número   ↑ ↓  muda   E  confirma   Esc  sai
+## Cadeado de 4 números: await ComboLock.open(self, [3, 7, 1, 5]).
 
 signal finished(ok: bool)
 

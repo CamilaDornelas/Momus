@@ -1,9 +1,6 @@
 class_name Room
 extends Node2D
-## BASE DE TODAS AS SALAS
-## - Coloca a Sara no ponto de chegada certo (nós dentro de "Spawns")
-## - Toca a música da sala
-## - Recebe os eventos dos objetos (event_name) em _on_event()
+## Base das salas: posiciona a Sara, toca a música e recebe eventos.
 
 @export var music: String = "" ## Nome do arquivo em audio/musica (sem extensão)
 
@@ -32,11 +29,9 @@ func get_player() -> Node2D:
 	return get_tree().get_first_node_in_group("player") as Node2D
 
 
-## Sobrescreva nas salas: roda quando a sala abre.
 func _on_room_start() -> void:
 	pass
 
 
-## Sobrescreva nas salas: roda quando um objeto dispara um evento.
 func _on_event(_event_name: String) -> void:
 	pass

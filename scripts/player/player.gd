@@ -1,21 +1,12 @@
 extends CharacterBody2D
-## SARA (a protagonista)
-## Anda em 4 direções e interage com o que estiver perto.
-##
-## SPRITESHEET (art/personagens/sara.png) - 4 colunas x 4 linhas, cada quadro 32x48:
-##   linha 0 = andando para BAIXO
-##   linha 1 = andando para a ESQUERDA
-##   linha 2 = andando para a DIREITA
-##   linha 3 = andando para CIMA
-##   coluna 0 = parada; colunas 0 a 3 = ciclo de caminhada
-## Desenhe no Aseprite nesse formato e substitua o arquivo. Pronto.
+## Sara. Spritesheet 4x4 de 32x48: linhas = baixo, esquerda, direita, cima.
 
 const SPEED := 85.0
 const WALK_FPS := 7.0
 const STEP_INTERVAL := 0.32
 
 var facing := Vector2.DOWN
-var auto_dir := Vector2.ZERO ## Usado em cenas: faz a Sara andar sozinha (com o jogo travado)
+var auto_dir := Vector2.ZERO
 var nearby: Array[Node] = []
 var _anim_time := 0.0
 var _step_time := 0.0
@@ -84,7 +75,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			target.interact()
 
 
-## Vira a Sara para um ponto (usado ao interagir e quando alguém fala com ela).
+## Vira a Sara para um ponto.
 func olhar_para(ponto: Vector2) -> void:
 	var d := ponto - global_position
 	if d.length() < 2.0:
@@ -95,7 +86,6 @@ func olhar_para(ponto: Vector2) -> void:
 		facing = Vector2(0, signf(d.y))
 
 
-## Escolhe o objeto mais perto, dando preferência ao que está na frente da Sara.
 func _best_target() -> Node:
 	var best: Node = null
 	var best_score := INF
@@ -112,7 +102,6 @@ func _best_target() -> Node:
 	return best
 
 
-## Sombra no chão + balãozinho "E" em cima da cabeça quando dá para interagir.
 func _draw() -> void:
 	draw_set_transform(Vector2(0, -1), 0.0, Vector2(1.0, 0.32))
 	draw_circle(Vector2.ZERO, 8.0, Color(0.02, 0.0, 0.01, 0.45))

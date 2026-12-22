@@ -1,14 +1,5 @@
 extends CanvasLayer
-## CAIXA DE DIÁLOGO (autoload "Dialogue")
-## Uso:  await Dialogue.say(["Sara: Olá?", "(Ninguém responde.)"])
-## - "Nome: texto" mostra o nome de quem fala.
-##   Se existir na sala um nó com esse MESMO nome (ex.: "Momus", "Bailarina"),
-##   a Sara se vira para ele quando a fala aparece.
-## - Texto entre parênteses é narração.
-## - Avança com E / Espaço / Enter / clique.
-##
-## ESCOLHA:  var r: int = await Dialogue.ask("(Entrar na fila?)", ["Sim", "Ainda não"])
-## - Setas escolhem, E confirma. Devolve o número da opção (0 = primeira).
+## Caixa de diálogo: Dialogue.say([...]) e escolhas com Dialogue.ask(pergunta, opções).
 
 const CHARS_PER_SECOND := 45.0
 const NAME_COLORS := {
@@ -95,7 +86,6 @@ func say(lines) -> void:
 		_hint.hide()
 		_pressed = false
 
-		# efeito de máquina de escrever
 		var shown := 0.0
 		var total := line.length()
 		while _text.visible_characters < total:
@@ -112,13 +102,13 @@ func say(lines) -> void:
 			await get_tree().process_frame
 		_pressed = false
 	if my_session != _session:
-		return # cancelado: outra cena já assumiu
+		return
 	_panel.hide()
 	active = false
 	Game.unlock()
 
 
-## A Sara se vira para o personagem que está falando, se ele estiver na sala.
+## A Sara se vira para quem fala, se houver na sala um nó com o mesmo nome.
 func _olhar_para_quem_fala(speaker: String) -> void:
 	if speaker == "" or speaker == "Sara":
 		return
@@ -131,8 +121,6 @@ func _olhar_para_quem_fala(speaker: String) -> void:
 		sara.olhar_para(quem.global_position)
 
 
-## Mostra uma pergunta com opções e espera a escolha. Devolve o índice da opção.
-## Se for cancelada (troca de cena), devolve a última opção.
 func ask(question: String, options: Array) -> int:
 	active = true
 	Game.lock()
@@ -181,7 +169,6 @@ func _update_opts() -> void:
 				Color(1.0, 0.82, 0.5) if marcado else Color(0.6, 0.56, 0.52))
 
 
-## Fecha a caixa à força (usado ao trocar de cena).
 func cancel() -> void:
 	if active:
 		_session += 1

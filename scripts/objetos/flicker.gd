@@ -1,9 +1,9 @@
 extends PointLight2D
-## LUZ DE LAMPARINA - pisca de leve, como chama de vela.
+## Luz que pisca de leve, como chama.
 
 @export var flicker: float = 0.12 ## Quanto a luz oscila (0 = parada)
 
-var base_energy := 1.0 ## energia "normal" (mude esta, não a energy)
+var base_energy := 1.0 ## energia normal (mude esta, não a energy)
 var _t := 0.0
 
 

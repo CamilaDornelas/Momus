@@ -1,18 +1,13 @@
 class_name TelaHistoria
 extends Control
-## BASE DAS TELAS DE HISTÓRIA (game over, fim da demo...)
-## Mostra as falas sobre fundo escuro e depois o título e os botões (nó "Final").
-## Cada tela tem o seu próprio script, que estende este e define "falas" e "musica".
-## Para uma tela com imagens (cutscene), o script dela troca a função _cena().
-## PULAR: o botão "Pular [Esc]" (ou a tecla Esc) vai direto para o título e os botões.
-## Dentro de _cena(), use "await falar([...])" em vez de Dialogue.say, para respeitar o pular.
-## O visual (título, subtítulo, cores, botões) fica na cena de cada tela.
+## Base das telas de história (game over, fim da demo).
+## Em _cena(), use falar() em vez de Dialogue.say para o pular funcionar.
 
 const MENU_SCENE := "res://scenes/ui/menu.tscn"
 
-var falas: Array = [] ## preenchida pelo script de cada tela
+var falas: Array = []
 var musica: String = ""
-var pulou := false ## vira true quando o jogador pula a cena
+var pulou := false
 
 var _pular: Button
 var _terminou := false
@@ -61,24 +56,21 @@ func _fim_da_cena() -> void:
 	_cena_acabou.emit()
 
 
-## Pula a cena: fecha a caixa de diálogo e vai direto para o título.
 func pular() -> void:
 	if _terminou or pulou:
 		return
 	pulou = true
 	if Dialogue.active:
 		Dialogue.cancel()
-		Game.unlock() # a caixa cancelada não destrava o jogo sozinha
+		Game.unlock()
 	_ao_pular()
 	_fim_da_cena()
 
 
-## As telas com imagens trocam esta função para esconder as imagens ao pular.
 func _ao_pular() -> void:
 	pass
 
 
-## Igual ao Dialogue.say, mas não mostra nada se a cena foi pulada.
 func falar(linhas: Array) -> void:
 	if pulou:
 		return
@@ -103,6 +95,5 @@ func _criar_botao_pular() -> void:
 	add_child(_pular)
 
 
-## O que acontece antes do título aparecer. Por padrão, só as falas.
 func _cena() -> void:
 	await falar(falas)
