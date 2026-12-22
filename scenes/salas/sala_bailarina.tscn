@@ -1,21 +1,21 @@
-[gd_scene format=4]
+[gd_scene format=4 uid="uid://cd4fh337vjpcd"]
 
-[ext_resource type="Script" path="res://scripts/salas/sala_bailarina.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/objetos/interactable.gd" id="3"]
-[ext_resource type="TileSet" path="res://art/tiles/tileset_bordas.tres" id="3_82qiy"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
-[ext_resource type="TileSet" path="res://art/tiles/tileset_chao_salao.tres" id="6"]
-[ext_resource type="Texture2D" path="res://art/cenario/sala_bailarina/parede.png" id="7"]
-[ext_resource type="Texture2D" path="res://art/cenario/sala_bailarina/lamparina.png" id="8"]
-[ext_resource type="Texture2D" path="res://art/cenario/sala_bailarina/tapete.png" id="9"]
-[ext_resource type="Script" path="res://scripts/objetos/flicker.gd" id="10"]
-[ext_resource type="Texture2D" path="res://art/fx/luz.png" id="11"]
-[ext_resource type="Texture2D" path="res://art/cenario/sala_bailarina/espelho.png" id="12"]
-[ext_resource type="Texture2D" path="res://art/cenario/sala_bailarina/gramofone.png" id="13"]
-[ext_resource type="Texture2D" path="res://art/cenario/sala_bailarina/diario.png" id="14"]
-[ext_resource type="Texture2D" path="res://art/cenario/sala_bailarina/manequim.png" id="15"]
-[ext_resource type="Texture2D" path="res://art/cenario/sala_bailarina/laco.png" id="16"]
-[ext_resource type="Texture2D" path="res://art/personagens/bailarina.png" id="17"]
+[ext_resource type="Script" uid="uid://doh2r5kycg0ac" path="res://scripts/salas/sala_bailarina.gd" id="1"]
+[ext_resource type="Script" uid="uid://bxwhy4tny5im7" path="res://scripts/objetos/interactable.gd" id="3"]
+[ext_resource type="TileSet" uid="uid://dnhnnqn07dw8o" path="res://art/tiles/tileset_bordas.tres" id="3_82qiy"]
+[ext_resource type="PackedScene" uid="uid://dpjwk3dr3dvnm" path="res://scenes/player/player.tscn" id="4"]
+[ext_resource type="TileSet" uid="uid://dbbga4fl03lyi" path="res://art/tiles/tileset_chao_salao.tres" id="6"]
+[ext_resource type="Texture2D" uid="uid://bwgrhlhoh45dv" path="res://art/cenario/sala_bailarina/parede.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://cj7v0e0poyhn2" path="res://art/cenario/sala_bailarina/lamparina.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://ceueiohr2n2fg" path="res://art/cenario/sala_bailarina/tapete.png" id="9"]
+[ext_resource type="Script" uid="uid://b45gatnmiop8q" path="res://scripts/objetos/flicker.gd" id="10"]
+[ext_resource type="Texture2D" uid="uid://bq0ukguhsoaf0" path="res://art/fx/luz.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://cjhl6uxnxdk8c" path="res://art/cenario/sala_bailarina/espelho.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://jmdt5n0qtlhh" path="res://art/cenario/sala_bailarina/gramofone.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://ddnugqxp337nk" path="res://art/cenario/sala_bailarina/diario.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://053528gfars0" path="res://art/cenario/sala_bailarina/manequim.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://chgxdo464vwew" path="res://art/cenario/sala_bailarina/laco.png" id="16"]
+[ext_resource type="Texture2D" uid="uid://ihp6ou8qiokf" path="res://art/personagens/bailarina.png" id="17"]
 
 [node name="SalaBailarina" type="Node2D" unique_id=725431923]
 script = ExtResource("1")
@@ -156,7 +156,7 @@ script = ExtResource("3")
 size = Vector2(22, 10)
 show_placeholder = false
 hint_offset = Vector2(0, -70)
-lines = PackedStringArray("(Um manequim com um collant pequeno. Ele está virado para a parede.)")
+lines = PackedStringArray("(Um manequim com um figurino.)")
 lines_after = PackedStringArray("(O manequim agora está virado para você.)")
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/Manequim" unique_id=165545968]
