@@ -19,6 +19,7 @@ var items: Array[String] = []
 var autoestima: int = AUTOESTIMA_MAX
 var next_spawn: String = ""
 var objective: String = ""
+var tela_final: Dictionary = {} ## o que a tela final vai mostrar (ver mostrar_tela_final)
 var _lock_count: int = 0
 
 
@@ -102,6 +103,13 @@ func set_objective(text: String) -> void:
 func change_autoestima(delta: int) -> void:
 	autoestima = clampi(autoestima + delta, 0, AUTOESTIMA_MAX)
 	autoestima_changed.emit(autoestima)
+
+
+## Abre a tela final genérica (scenes/historia/tela_final.tscn).
+## Veja os campos aceitos no topo de scripts/ui/tela_final.gd.
+func mostrar_tela_final(dados: Dictionary) -> void:
+	tela_final = dados
+	Transition.go("res://scenes/historia/tela_final.tscn")
 
 
 func reset_autoestima() -> void:
