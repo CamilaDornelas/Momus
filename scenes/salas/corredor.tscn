@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://r65yc8ijf5ca" path="res://scripts/salas/corredor.gd" id="1"]
 [ext_resource type="Script" uid="uid://bxwhy4tny5im7" path="res://scripts/objetos/interactable.gd" id="3"]
 [ext_resource type="TileSet" uid="uid://dnhnnqn07dw8o" path="res://art/tiles/tileset_bordas.tres" id="3_5jyfl"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://dpjwk3dr3dvnm" path="res://scenes/player/player.tscn" id="4"]
 [ext_resource type="TileSet" uid="uid://dbbga4fl03lyi" path="res://art/tiles/tileset_chao_salao.tres" id="6"]
 [ext_resource type="TileSet" uid="uid://d3rruxdok6rlc" path="res://art/tiles/tileset_tapete_corredor.tres" id="7"]
 [ext_resource type="Texture2D" uid="uid://dckheis5ckwb0" path="res://art/cenario/corredor/parede.png" id="8"]
@@ -100,7 +100,7 @@ size = Vector2(44, 8)
 solid = false
 show_placeholder = false
 hint_offset = Vector2(0, -76)
-lines = PackedStringArray("(Um desenho infantil preso na parede com fita.)", "(Uma criança e uma mulher de mãos dadas. O rosto da mulher foi apagado com borracha.)", "(No alto do desenho, quatro símbolos em fila:)", "(Uma ESTRELA, uma LUA, um CORAÇÃO e uma COROA.)", "(Atrás do desenho, uma letra torta:)", "\"Eu gostava de desenhar. Ele disse que eu desenhava mal.\"", "\"Então eu comecei a desenhar o que ele queria.\"")
+lines = PackedStringArray("(Um desenho infantil preso na parede com fita.)", "(Uma criança e uma mulher. Parece que a mulher foi apagada com borracha.)", "(No alto do desenho, quatro símbolos em fila:)", "(Uma ESTRELA, uma LUA, um CORAÇÃO e uma COROA.)", "(Atrás do desenho, uma letra torta:)", "\"Eu gostava de desenhar. Ele disse que eu desenhava mal.\"", "\"Então eu comecei a desenhar o que ele queria.\"")
 lines_after = PackedStringArray("(Quatro símbolos em fila: ESTRELA, LUA, CORAÇÃO, COROA.)")
 set_flag = "viu_desenho"
 event_name = "desenho"
@@ -118,7 +118,7 @@ size = Vector2(44, 8)
 solid = false
 show_placeholder = false
 hint_offset = Vector2(0, -76)
-lines = PackedStringArray("(Um cartaz antigo: \"MOMUS - O ESPETÁCULO DA SUA VERDADE\".)", "(A data foi arrancada. O papel parece ter mais de cem anos.)")
+lines = PackedStringArray("(Um cartaz antigo: \"MOMUS - O ESPETÁCULO\".)", "(A data foi arrancada. O papel parece ter mais de cem anos.)")
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/CartazAntigo" unique_id=1734741068]
 position = Vector2(-0.99999905, -26.999996)
@@ -155,7 +155,7 @@ size = Vector2(44, 8)
 solid = false
 show_placeholder = false
 hint_offset = Vector2(0, -76)
-lines = PackedStringArray("(Um cartaz rasgado. Sobrou só o desenho de uma LUA.)", "(No canto, escrito a lápis: 7)")
+lines = PackedStringArray("(Uma folha de caderno. Alguém desenhou uma LUA.)", "(No canto, escrito a lápis: 7)")
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/Lua" unique_id=122390841]
 position = Vector2(0.99999905, -30.000004)
@@ -169,7 +169,7 @@ script = ExtResource("3")
 size = Vector2(52, 18)
 show_placeholder = false
 hint_offset = Vector2(0, -50)
-lines = PackedStringArray("(Um caixote de madeira. Alguém pintou uma ESTRELA nele.)", "(Embaixo da estrela, riscado com prego: 3)")
+lines = PackedStringArray("(Um caixote de madeira. Alguém pintou uma ESTRELA nele.)", "(Embaixo da estrela, riscado: 3)")
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/Estrela" unique_id=1271688755]
 position = Vector2(1.9999995, 2.0000021)

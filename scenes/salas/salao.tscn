@@ -103,7 +103,7 @@ size = Vector2(44, 8)
 solid = false
 show_placeholder = false
 hint_offset = Vector2(0, -74)
-lines = PackedStringArray("(Uma estrela vermelha, pintada à mão.)", "(Embaixo, em letras pequenas: \"Bem-vindo ao espetáculo da sua verdade.\")")
+lines = PackedStringArray("(Uma estrela amarela, pintada a mão.)", "(Embaixo, em letras pequenas: \"Bem-vindo ao espetáculo do Momus\")")
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/QuadroEstrela" unique_id=534987620]
 texture = ExtResource("14")

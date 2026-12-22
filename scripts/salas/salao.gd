@@ -114,7 +114,7 @@ func _cena_passagem() -> void:
 		"Criança: Você também veio brincar?",
 		"Sara: Qual é o seu nome?",
 		"(Silêncio. A criança continua sorrindo.)",
-		"(Atrás dela, um corredor estreito leva para dentro do circo.)",
+		"(Atrás dela, um corredor que leva a outra sala do circo.)",
 	])
 	await cena.fechar()
 	Audio.duck_music(false)
