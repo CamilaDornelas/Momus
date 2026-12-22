@@ -198,10 +198,10 @@ func _draw() -> void:
 		var p := hint_offset if hint_offset != Vector2.ZERO else Vector2(0, -size.y / 2.0 - 7.0)
 		var t := Time.get_ticks_msec() / 1000.0 + position.x * 0.01
 		var a := 0.35 + 0.65 * (0.5 + 0.5 * sin(t * 3.5))
-		var r := 2.0 + 1.5 * (0.5 + 0.5 * sin(t * 3.5))
+		var raio := 2.0 + 1.5 * (0.5 + 0.5 * sin(t * 3.5))
 		var c := Color(1.0, 0.93, 0.7, a)
-		draw_line(p + Vector2(-r - 1, 0), p + Vector2(r + 1, 0), c, 1.0)
-		draw_line(p + Vector2(0, -r - 1), p + Vector2(0, r + 1), c, 1.0)
+		draw_line(p + Vector2(-raio - 1, 0), p + Vector2(raio + 1, 0), c, 1.0)
+		draw_line(p + Vector2(0, -raio - 1), p + Vector2(0, raio + 1), c, 1.0)
 		draw_circle(p, 1.2, c)
 	var r := Rect2(-size / 2.0, size)
 	if show_placeholder:
