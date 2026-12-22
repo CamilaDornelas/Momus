@@ -85,7 +85,7 @@ size = Vector2(64, 8)
 solid = false
 show_placeholder = false
 hint_offset = Vector2(0, -80)
-lines = PackedStringArray("(Ferramentas enferrujadas. Martelos, pregos, um serrote.)", "(Tudo pequeno demais para as mãos de um adulto.)")
+lines = PackedStringArray("(Ferramentas enferrujadas. Um martelo, pregos, um serrote.)", "(Tudo pequeno demais para as mãos de um adulto.)")
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/Ferramentas" unique_id=572853944]
 position = Vector2(-4, -32)
@@ -100,7 +100,7 @@ size = Vector2(44, 8)
 solid = false
 show_placeholder = false
 hint_offset = Vector2(0, -76)
-lines = PackedStringArray("(Um desenho infantil preso na parede com fita.)", "(Uma criança e uma mulher. Parece que a mulher foi apagada com borracha.)", "(No alto do desenho, quatro símbolos em fila:)", "(Uma ESTRELA, uma LUA, um CORAÇÃO e uma COROA.)", "(Atrás do desenho, uma letra torta:)", "\"Eu gostava de desenhar. Ele disse que eu desenhava mal.\"", "\"Então eu comecei a desenhar o que ele queria.\"")
+lines = PackedStringArray("(Um desenho infantil preso na parede com fita.)", "(Uma criança e uma mulher. Parece que a mulher foi apagada com borracha.)", "(No desenho, quatro símbolos em fila:)", "(Uma ESTRELA, uma LUA, um CORAÇÃO e uma COROA.)", "(Atrás do desenho, uma letra torta:)", "\"Eu gostava de desenhar. Ele disse que eu desenhava mal.\"", "\"Então eu comecei a desenhar o que ele queria.\"")
 lines_after = PackedStringArray("(Quatro símbolos em fila: ESTRELA, LUA, CORAÇÃO, COROA.)")
 set_flag = "viu_desenho"
 event_name = "desenho"
@@ -197,7 +197,7 @@ script = ExtResource("3")
 size = Vector2(50, 20)
 solid = false
 show_placeholder = false
-lines = PackedStringArray("(Um caco de espelho no chão. Alguém desenhou um CORAÇÃO nele com batom.)", "(Ao lado do coração: 1)")
+lines = PackedStringArray("(Um guardanapo no chão. Alguém desenhou um CORAÇÃO nele com batom.)", "(Ao lado do coração: 1)")
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/Coracao" unique_id=962266999]
 position = Vector2(-1, -12.000011)
@@ -211,7 +211,7 @@ script = ExtResource("3")
 size = Vector2(50, 18)
 show_placeholder = false
 hint_offset = Vector2(0, -56)
-lines = PackedStringArray("(Um baú de fantasias. Na tampa, uma COROA de papel colada.)", "(Dentro da coroa, alguém escreveu: 5)")
+lines = PackedStringArray("(Um pedestal com uma COROA de papel.)", "(Dentro da coroa, alguém escreveu: 5)")
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/Coroa" unique_id=119857048]
 position = Vector2(-4.7683716e-07, -3.695488e-06)

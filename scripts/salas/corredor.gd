@@ -15,7 +15,7 @@ func _on_room_start() -> void:
 	Game.set_flag("entrou_corredor")
 	await Dialogue.say([
 		"Sara: ...Cadê ela?",
-		"Lugar estranho, nem parece o circo.",
+		"Sara: Lugar estranho, nem parece o circo.",
 		"(Caixas, ferramentas, cartazes velhos. Tudo coberto de poeira.)",
 		"(No meio do corredor, uma caixa de ferro com um cadeado de números.)",
 	])
