@@ -88,7 +88,7 @@ func _ready() -> void:
 	_status.text = ""
 	_timer_fill.size.x = _timer_bar.size.x
 	Hud.show_hud(true)
-	Hud.show_autoestima(true, Vector2(424, 318))
+	Hud.show_autoestima(true)
 	Atmosfera.set_enabled(true)
 	Game.set_objective("Repita os passos da Bailarina.")
 	Audio.play_music("bailarina")

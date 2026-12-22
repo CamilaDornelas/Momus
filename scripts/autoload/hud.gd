@@ -37,9 +37,9 @@ func show_hud(value: bool) -> void:
 	_refresh_items()
 
 
-## pos: onde a barra aparece (opcional). Sem pos, fica no topo da tela.
-func show_autoestima(value: bool, pos: Vector2 = Vector2(220, 22)) -> void:
-	_auto_box.position = pos
+## Mostra ou esconde a barra de autoestima.
+## A posição dela é a do nó HUD/Autoestima na cena hud.tscn (topo, centralizada).
+func show_autoestima(value: bool) -> void:
 	_auto_box.visible = value
 	_auto_bar.value = Game.autoestima
 

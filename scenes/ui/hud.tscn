@@ -78,10 +78,10 @@ horizontal_alignment = 2
 
 [node name="Autoestima" type="VBoxContainer" parent="HUD" unique_id=280495183]
 layout_mode = 0
-offset_left = 220.0
-offset_top = 22.0
-offset_right = 420.0
-offset_bottom = 52.0
+offset_left = 260.0
+offset_top = 6.0
+offset_right = 380.0
+offset_bottom = 36.0
 mouse_filter = 2
 
 [node name="Titulo" type="Label" parent="HUD/Autoestima" unique_id=947771341]
@@ -92,7 +92,7 @@ text = "AUTOESTIMA"
 horizontal_alignment = 1
 
 [node name="Barra" type="ProgressBar" parent="HUD/Autoestima" unique_id=1598402939]
-custom_minimum_size = Vector2(200, 10)
+custom_minimum_size = Vector2(120, 10)
 layout_mode = 2
 theme_override_styles/background = SubResource("barra_fundo")
 theme_override_styles/fill = SubResource("barra_cheia")
