@@ -20,7 +20,7 @@ config/icon="res://icon.png"
 
 Game="*res://scripts/autoload/game.gd"
 Audio="*res://scripts/autoload/audio.gd"
-Hud="*res://scripts/autoload/hud.gd"
+Hud="*res://scenes/ui/hud.tscn"
 Dialogue="*res://scripts/autoload/dialogue.gd"
 Transition="*res://scripts/autoload/transition.gd"
 Atmosfera="*res://scripts/autoload/atmosfera.gd"
