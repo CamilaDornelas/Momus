@@ -35,7 +35,7 @@ func _ready() -> void:
 			Audio.set_volume(channel, v)
 			pct.text = "%d%%" % roundi(v * 100)
 			if channel != "musica":
-				Audio.play_sfx("clique"))
+				Audio.play_sfx("botao"))
 		if first_slider == null:
 			first_slider = slider
 

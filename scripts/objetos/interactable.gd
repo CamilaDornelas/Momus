@@ -166,7 +166,7 @@ func _run() -> bool:
 		if consume_item:
 			Game.remove_item(required_item)
 		Game.set_flag(_key("item_usado"))
-		Audio.play_sfx("item")
+		Audio.play_sfx("pegar_item")
 		await Dialogue.say(used_item_lines)
 
 	var first := not Game.has_flag(_key("visto"))
@@ -179,7 +179,7 @@ func _run() -> bool:
 	if first:
 		for item in give_items:
 			Game.add_item(item)
-			Audio.play_sfx("item")
+			Audio.play_sfx("pegar_item")
 			await Dialogue.say(["(Você pegou: %s.)" % item])
 		if set_flag != "":
 			Game.set_flag(set_flag)

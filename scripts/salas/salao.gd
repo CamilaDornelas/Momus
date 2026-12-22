@@ -76,7 +76,7 @@ func _cena_momus() -> void:
 
 func _cena_portao() -> void:
 	Game.lock()
-	Audio.play_sfx("susto")
+	Audio.play_sfx("portao_parede")
 	await Transition.fade_out(0.15)
 	Game.set_flag("saida_sumiu")
 	_fechar_saida()
@@ -88,7 +88,7 @@ func _cena_portao() -> void:
 		"Sara: Não... Não, não, não. Tem que ter outro jeito de sair.",
 	])
 	await get_tree().create_timer(0.4).timeout
-	Audio.play_sfx("abrir")
+	Audio.play_sfx("destrancar")
 	await Dialogue.say(["(No canto direito do salão, algo faz clique.)"])
 	Game.set_objective("Encontrar outra saída.")
 	Game.unlock()
@@ -98,7 +98,7 @@ func _cena_portao() -> void:
 ## As imagens e os movimentos de câmera ficam em scenes/cutscenes/fechadura.tscn.
 func _cena_passagem() -> void:
 	Game.lock()
-	Audio.play_sfx("abrir")
+	Audio.play_sfx("destrancar")
 	Audio.duck_music(true)
 	var cena: Node = load("res://scenes/cutscenes/fechadura.tscn").instantiate()
 	add_child(cena)

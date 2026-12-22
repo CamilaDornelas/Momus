@@ -128,7 +128,7 @@ size = Vector2(34, 14)
 show_placeholder = false
 hint_offset = Vector2(0, -60)
 lines = PackedStringArray("(Um gramofone antigo. O disco está girando, mas ninguém deu corda.)", "(Toca sempre a mesma música de caixinha.)")
-sfx = "caixinha"
+sfx = "caixinha_musica"
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/CaixaMusica" unique_id=860223357]
 texture = ExtResource("13")

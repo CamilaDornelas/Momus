@@ -19,8 +19,13 @@ SONS E MÚSICAS
     Licença: CC BY-NC 3.0 (Atribuição, Não Comercial). Pode usar com crédito ao
     autor, mas NÃO em projeto vendido ou comercial. Se o jogo for vendido um dia,
     trocar este som.
-- Risadas macabras (audio/sfx/risada_1.wav a risada_4.wav): gravadas pelo pai da
+- Risadas macabras (audio/sfx/risada_momus_1.wav a risada_momus_4.wav): gravadas pelo pai da
   autora, com tratamento de áudio.
+- Grito do susto no corredor (audio/sfx/grito_crianca.wav): "Jumpscare_fScream (Loud!)",
+  por Wavewire, no Freesound.
+    Link: https://freesound.org/people/Wavewire/sounds/850479/
+    Licença: CC BY 4.0 (Atribuição). Pode usar com crédito ao autor, inclusive em
+    projeto comercial. Volume reduzido e convertido para o jogo.
 - Demais músicas e efeitos (audio/musica/ e audio/sfx/): gerados por código
   (síntese de áudio) com assistência de IA.
 

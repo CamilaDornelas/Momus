@@ -99,10 +99,10 @@ func _input(event: InputEvent) -> void:
 		_sel = (_sel + 1) % 4
 	elif event.is_action_pressed("move_up"):
 		_digits[_sel] = (_digits[_sel] + 1) % 10
-		Audio.play_sfx("clique")
+		Audio.play_sfx("botao")
 	elif event.is_action_pressed("move_down"):
 		_digits[_sel] = (_digits[_sel] + 9) % 10
-		Audio.play_sfx("clique")
+		Audio.play_sfx("botao")
 	elif event.is_action_pressed("interact"):
 		if _digits == _code:
 			finished.emit(true)

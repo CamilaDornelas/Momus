@@ -201,7 +201,7 @@ func _input(event: InputEvent) -> void:
 		if passo != 0:
 			_sel = wrapi(_sel + passo, 0, _opts.size())
 			_update_opts()
-			Audio.play_sfx("clique", 1.0, -8.0)
+			Audio.play_sfx("botao", 1.0, -8.0)
 			get_viewport().set_input_as_handled()
 			return
 	var mouse: bool = event is InputEventMouseButton and event.pressed \

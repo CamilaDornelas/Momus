@@ -198,7 +198,7 @@ func _play_round(_i: int, r: Dictionary) -> bool:
 			_mirror_arrows[m].texture = null
 			_mirrors[m].get_child(0).modulate = Color.WHITE
 		# o espelho verdadeiro brilha primeiro
-		Audio.play_sfx("brilho")
+		Audio.play_sfx("espelho_brilha")
 		_mirrors[real].get_child(0).modulate = Color(2.2, 1.8, 0.9)
 		await _wait(0.45)
 		_mirrors[real].get_child(0).modulate = Color.WHITE
@@ -262,7 +262,7 @@ func _play_round(_i: int, r: Dictionary) -> bool:
 	_accepting = false
 	_timer_bar.hide()
 	Audio.duck_music(false)
-	Audio.play_sfx("acerto")
+	Audio.play_sfx("rodada_completa")
 	_status.text = "Perfeito!"
 	await _wait(0.9)
 	return true
@@ -365,6 +365,6 @@ func _lose() -> void:
 	Game.game_over(scene_file_path)
 
 
-## Sorteia uma das risadas do Momus (audio/sfx/risada_1 a risada_4).
+## Sorteia uma das risadas do Momus (audio/sfx/risada_momus_1 a risada_momus_4).
 func _risada() -> String:
-	return "risada_%d" % randi_range(1, 4)
+	return "risada_momus_%d" % randi_range(1, 4)

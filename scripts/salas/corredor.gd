@@ -43,10 +43,10 @@ func _abrir_caixa() -> void:
 		Game.unlock()
 		return
 	Game.set_flag("caixa_aberta")
-	Audio.play_sfx("abrir")
+	Audio.play_sfx("destrancar")
 	await Dialogue.say(["(Clique. A caixa se abre.)"])
 	Game.add_item("Chave pequena")
-	Audio.play_sfx("item")
+	Audio.play_sfx("pegar_item")
 	await Dialogue.say(["(Você pegou: Chave pequena.)"])
 
 	# Susto: uma criança aparece atrás da Sara, sussurra, e some quando ela se vira
@@ -71,7 +71,7 @@ func _abrir_caixa() -> void:
 ## O rosto da criança aparece grande na tela por um instante, com som, tela vermelha
 ## e tremida, e tudo fica preto. Usa o próprio sprite da criança (só a cabeça).
 func _jumpscare() -> void:
-	Audio.play_sfx("susto", 1.0, 4.0)
+	Audio.play_sfx("grito_crianca")
 	var camada := CanvasLayer.new()
 	camada.layer = 40
 	add_child(camada)

@@ -17,7 +17,7 @@ extends Node
 const EXTS := [".ogg", ".wav", ".mp3"]
 const MUSIC_DB := -6.0
 const DUCK_DB := -18.0 ## quanto a música abaixa quando outro som musical toca
-const DUCK_SFX := ["caixinha", "aplausos", "susto", "acerto"]
+const DUCK_SFX := ["caixinha_musica", "aplausos", "portao_parede", "grito_crianca", "rodada_completa"]
 const CONFIG_PATH := "user://config.cfg"
 const BUSES := {"geral": "Master", "musica": "Musica", "efeitos": "Efeitos"}
 const DEFAULTS := {"geral": 0.8, "musica": 0.6, "efeitos": 0.8}
