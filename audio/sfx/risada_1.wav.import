@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bps8sir1galf6"
-path="res://.godot/imported/risadas.wav-62e209bacf17b6ff3ab658695ec81624.sample"
+uid="uid://cs5xnupqh5esj"
+path="res://.godot/imported/risada_1.wav-f4e7e097be689a1883cbf305e52866fd.sample"
 
 [deps]
 
-source_file="res://audio/sfx/risadas.wav"
-dest_files=["res://.godot/imported/risadas.wav-62e209bacf17b6ff3ab658695ec81624.sample"]
+source_file="res://audio/sfx/risada_1.wav"
+dest_files=["res://.godot/imported/risada_1.wav-f4e7e097be689a1883cbf305e52866fd.sample"]
 
 [params]
 

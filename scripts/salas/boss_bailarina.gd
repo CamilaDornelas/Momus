@@ -312,7 +312,7 @@ func _show_taunt() -> void:
 	var x := randf_range(12, 40) if lado_esq else 640.0 - w - randf_range(12, 40)
 	_taunt.position = Vector2(x, randf_range(130, 200))
 	_taunt.modulate.a = 1.0
-	Audio.play_sfx("risadas", randf_range(0.9, 1.2), -10.0)
+	Audio.play_sfx(_risada(), randf_range(0.95, 1.05), -10.0)
 	var tw := create_tween()
 	tw.tween_interval(0.8)
 	tw.tween_property(_taunt, "modulate:a", 0.0, 0.5)
@@ -323,7 +323,7 @@ func _fail(msg: String) -> void:
 	Audio.duck_music(false)
 	_status.text = msg
 	Audio.play_sfx("erro")
-	Audio.play_sfx("risadas", 1.0, -4.0)
+	Audio.play_sfx(_risada(), 1.0, -2.0)
 	Game.change_autoestima(-ERROR_DAMAGE)
 	_flash.color.a = 0.45
 	var tw := create_tween()
@@ -348,3 +348,8 @@ func _lose() -> void:
 	_status.text = ""
 	Game.unlock()
 	Transition.go(DEFEAT_SCENE)
+
+
+## Sorteia uma das risadas do Momus (audio/sfx/risada_1 e risada_2).
+func _risada() -> String:
+	return "risada_%d" % randi_range(1, 2)
