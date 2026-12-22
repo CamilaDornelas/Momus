@@ -51,14 +51,14 @@ func _cena_momus() -> void:
 	await tw2.finished
 	await Dialogue.say([
 		"(Um homem vestido de palhaço surge no palco.)",
-		"(Ele olha para o público. Depois olha diretamente para Sara.)",
+		"(Ele olha para os lados como se tivesse alguém ali. Depois olha diretamente para Sara.)",
 		"(E sorri.)",
 		"Momus: Ah...",
 		"Momus: Temos uma nova convidada.",
 	])
 	Audio.play_sfx("aplausos")
 	await Dialogue.say([
-		"(O público aplaude. Mas não há ninguém na plateia.)",
+		"(Aplausos. Mas não há ninguém na plateia.)",
 		"Momus: Seja bem-vinda.",
 	])
 	var tw3 := create_tween()
