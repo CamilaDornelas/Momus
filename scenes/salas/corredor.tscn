@@ -132,13 +132,13 @@ script = ExtResource("3")
 size = Vector2(72, 20)
 show_placeholder = false
 hint_offset = Vector2(0, -106)
-lines = PackedStringArray("(Dentro do armário: uma sapatilha de balé infantil e uma fotografia.)", "(Na foto, uma menina de collant segura uma medalha. Ela parece feliz de verdade.)", "(No verso, escrito à mão: \"Primeiro lugar.\")", "Sara: Quem é você...?")
+lines = PackedStringArray("(Dentro do armário: uma sapatilha de balé infantil.)", "(Está gasta, como se alguém tivesse dançado com ela até não aguentar mais.)")
 lines_after = PackedStringArray("(O armário está vazio agora.)")
 required_item = "Chave pequena"
 consume_item = true
 missing_item_lines = PackedStringArray("(Um armário de metal, fechado com um cadeado pequeno.)")
 used_item_lines = PackedStringArray("(A chave pequena entra no cadeado. Clique.)")
-give_items = PackedStringArray("Sapatilha", "Fotografia")
+give_items = PackedStringArray("Sapatilha")
 set_flag = "abriu_armario"
 event_name = "armario"
 
