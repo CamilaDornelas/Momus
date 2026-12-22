@@ -19,7 +19,7 @@ var items: Array[String] = []
 var autoestima: int = AUTOESTIMA_MAX
 var next_spawn: String = ""
 var objective: String = ""
-var tela_final: Dictionary = {} ## o que a tela final vai mostrar (ver mostrar_tela_final)
+var tentar_de_novo: String = "" ## fase para onde o "Tentar de novo" do game over volta
 var _lock_count: int = 0
 
 
@@ -105,11 +105,10 @@ func change_autoestima(delta: int) -> void:
 	autoestima_changed.emit(autoestima)
 
 
-## Abre a tela final genérica (scenes/historia/tela_final.tscn).
-## Veja os campos aceitos no topo de scripts/ui/tela_final.gd.
-func mostrar_tela_final(dados: Dictionary) -> void:
-	tela_final = dados
-	Transition.go("res://scenes/historia/tela_final.tscn")
+## Game over: guarda a fase atual (para o "Tentar de novo") e abre a tela.
+func game_over(fase_atual: String) -> void:
+	tentar_de_novo = fase_atual
+	Transition.go("res://scenes/historia/game_over.tscn")
 
 
 func reset_autoestima() -> void:

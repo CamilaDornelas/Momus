@@ -5,9 +5,10 @@ extends Control
 ##   Rodadas 1-2: sequência simples, cada vez maior.
 ##   Rodadas 3-4: espelhos criam cópias. Só o espelho que BRILHA primeiro é o verdadeiro.
 ##   Rodadas 4-5: Momus provoca durante a vez do jogador.
-## Cada erro (ou tempo esgotado) tira AUTOESTIMA. Se zerar -> final ruim.
+## Cada erro (ou tempo esgotado) tira AUTOESTIMA. Se zerar -> game over.
 ## Vencer as 5 rodadas -> vitória.
-## As falas da vitória e do final ruim ficam aqui embaixo, em _win() e _lose().
+## A conversa da vitória e a frase da derrota ficam aqui embaixo, em _win() e _lose().
+## Depois: vitória -> fim da demo; derrota -> game over (tela comum a todas as fases).
 ##
 ## Para deixar mais fácil/difícil, mexa em ROUNDS, ERROR_DAMAGE e TIME_PER_STEP.
 
@@ -333,53 +334,35 @@ func _fail(msg: String) -> void:
 	await _wait(1.0)
 
 
+const FIM_DA_DEMO := "res://scenes/historia/fim_da_demo.tscn"
+
+
 func _win() -> void:
 	Audio.stop_music(1.0)
 	_status.text = ""
-	await Dialogue.say(["(A última nota ecoa pela sala.)", "(A Bailarina para.)"])
+	await Dialogue.say([
+		"(A última nota ecoa pela sala.)",
+		"(A Bailarina para de dançar. Pela primeira vez, ela não está sorrindo.)",
+		"Bailarina: ...Eu errei um passo. Na frente de todo mundo.",
+		"Bailarina: Ele disse que aqui ninguém erra. Que se eu continuasse sorrindo, ia parar de doer.",
+		"Bailarina: Mas não parou.",
+		"Sara: Você pode parar agora. Tá tudo bem errar.",
+		"(A Bailarina chora. É a primeira emoção de verdade que Sara vê neste lugar.)",
+		"Bailarina: ...Tem outras crianças. Ele guarda as coisas delas no corredor dos quadros.",
+		"Bailarina: E cuidado com as gêmeas. Elas não lembram qual delas é qual.",
+		"(Em algum lugar do circo, Momus está rindo.)",
+	])
 	Game.unlock()
-	Game.mostrar_tela_final({
-		"falas": [
-			"(A música para.)",
-			"(A Bailarina para de dançar. Pela primeira vez, ela não está sorrindo.)",
-			"Bailarina: ...Eu errei um passo. Na frente de todo mundo.",
-			"Bailarina: Ele disse que aqui ninguém erra. Que se eu continuasse sorrindo, ia parar de doer.",
-			"Bailarina: Mas não parou.",
-			"Sara: Você pode parar agora. Tá tudo bem errar.",
-			"(A Bailarina chora. É a primeira emoção de verdade que Sara vê neste lugar.)",
-			"Bailarina: ...Tem outras crianças. Ele guarda as coisas delas no corredor dos quadros.",
-			"Bailarina: E cuidado com as gêmeas. Elas não lembram qual delas é qual.",
-			"(Em algum lugar do circo, Momus está rindo.)",
-		],
-		"titulo": "FIM DA DEMO",
-		"subtitulo": "A Bailarina está livre. Mas o circo ainda tem muitas crianças... e Momus está só começando.",
-		"musica": "menu",
-		# Quando existir a próxima fase, troque o fim da demo por:
-		# "continuar": "res://scenes/salas/PROXIMA_SALA.tscn", "continuar_spawn": "inicio",
-	})
+	# Quando existir a próxima fase, troque FIM_DA_DEMO pela próxima sala.
+	Transition.go(FIM_DA_DEMO)
 
 
 func _lose() -> void:
 	Audio.stop_music(0.5)
 	_status.text = ""
+	await Dialogue.say(["(Os passos se misturam. As risadas ficam cada vez mais altas.)"])
 	Game.unlock()
-	Game.mostrar_tela_final({
-		"falas": [
-			"(Os passos se misturam. As risadas ficam cada vez mais altas.)",
-			"Momus: Viu só? Você também erra.",
-			"Momus: Todo mundo estava olhando.",
-			"(Sara percebe que está sorrindo. Ela não sabe desde quando.)",
-			"(Momus estende a mão.)",
-			"(Ela aceita.)",
-			"Momus: O espetáculo vai começar.",
-			"(As luzes acendem. Sara agora usa uma roupa de circo.)",
-		],
-		"titulo": "FINAL RUIM",
-		"subtitulo": "Sara agora faz parte do circo.",
-		"cor_titulo": Color(0.85, 0.2, 0.25),
-		"musica": "momus",
-		"tentar_de_novo": scene_file_path, # volta para o começo deste boss
-	})
+	Game.game_over(scene_file_path)
 
 
 ## Sorteia uma das risadas do Momus (audio/sfx/risada_1 a risada_4).
