@@ -80,7 +80,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		var target := _best_target()
 		if target:
 			get_viewport().set_input_as_handled()
+			olhar_para(target.global_position)
 			target.interact()
+
+
+## Vira a Sara para um ponto (usado ao interagir e quando alguém fala com ela).
+func olhar_para(ponto: Vector2) -> void:
+	var d := ponto - global_position
+	if d.length() < 2.0:
+		return
+	if absf(d.x) > absf(d.y):
+		facing = Vector2(signf(d.x), 0)
+	else:
+		facing = Vector2(0, signf(d.y))
 
 
 ## Escolhe o objeto mais perto, dando preferência ao que está na frente da Sara.

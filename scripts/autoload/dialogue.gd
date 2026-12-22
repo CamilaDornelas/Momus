@@ -2,6 +2,8 @@ extends CanvasLayer
 ## CAIXA DE DIÁLOGO (autoload "Dialogue")
 ## Uso:  await Dialogue.say(["Sara: Olá?", "(Ninguém responde.)"])
 ## - "Nome: texto" mostra o nome de quem fala.
+##   Se existir na sala um nó com esse MESMO nome (ex.: "Momus", "Bailarina"),
+##   a Sara se vira para ele quando a fala aparece.
 ## - Texto entre parênteses é narração.
 ## - Avança com E / Espaço / Enter / clique.
 ##
@@ -84,6 +86,7 @@ func say(lines) -> void:
 			line = line.substr(idx + 2)
 		_name.text = speaker
 		_name.visible = speaker != ""
+		_olhar_para_quem_fala(speaker)
 		_name.add_theme_color_override("font_color", NAME_COLORS.get(speaker, Color(0.9, 0.75, 0.45)))
 		_text.add_theme_color_override("font_color",
 				Color(0.7, 0.68, 0.65) if line.begins_with("(") else Color(0.95, 0.91, 0.84))
@@ -113,6 +116,19 @@ func say(lines) -> void:
 	_panel.hide()
 	active = false
 	Game.unlock()
+
+
+## A Sara se vira para o personagem que está falando, se ele estiver na sala.
+func _olhar_para_quem_fala(speaker: String) -> void:
+	if speaker == "" or speaker == "Sara":
+		return
+	var sala := get_tree().current_scene
+	var sara := get_tree().get_first_node_in_group("player")
+	if sala == null or sara == null or not sara.has_method("olhar_para"):
+		return
+	var quem := sala.find_child(speaker, true, false)
+	if quem is Node2D and quem.is_visible_in_tree():
+		sara.olhar_para(quem.global_position)
 
 
 ## Mostra uma pergunta com opções e espera a escolha. Devolve o índice da opção.
