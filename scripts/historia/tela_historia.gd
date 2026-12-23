@@ -23,7 +23,7 @@ func _ready() -> void:
 	_criar_botao_pular()
 	$Final/VoltarMenu.pressed.connect(func(): Transition.go(MENU_SCENE))
 	if musica != "":
-		Audio.play_music(musica)
+		Audio.play_music(musica, 1.0)
 	else:
 		Audio.stop_music()
 	_run.call_deferred()

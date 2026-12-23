@@ -83,7 +83,8 @@ func _find(folder: String, file_name: String) -> String:
 	return ""
 
 
-func play_music(file_name: String) -> void:
+## fade_in: segundos para a música crescer do silêncio (0 = começa no volume normal).
+func play_music(file_name: String, fade_in: float = 0.0) -> void:
 	if file_name == current_music and _music.playing:
 		return
 	current_music = file_name
@@ -92,8 +93,15 @@ func play_music(file_name: String) -> void:
 		_music.stop()
 		return
 	_music.stream = load(path)
-	_set_music_db(_target_db(), 0.0)
-	_music.play()
+	if fade_in > 0.0:
+		if _music_tween and _music_tween.is_valid():
+			_music_tween.kill()
+		_music.volume_db = -40.0
+		_music.play()
+		_set_music_db(_target_db(), fade_in)
+	else:
+		_set_music_db(_target_db(), 0.0)
+		_music.play()
 
 
 func stop_music(fade_time: float = 0.0) -> void:

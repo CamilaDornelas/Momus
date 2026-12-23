@@ -12,7 +12,7 @@ func _ready() -> void:
 	Atmosfera.set_dust(true)
 	_place_player()
 	if music != "":
-		Audio.play_music(music)
+		Audio.play_music(music, 1.0)
 	Game.event_triggered.connect(_on_event)
 	_on_room_start.call_deferred()
 

@@ -79,7 +79,7 @@ func _ready() -> void:
 	Hud.show_autoestima(true)
 	Atmosfera.set_enabled(true)
 	Game.set_objective("Repita os passos da Bailarina.")
-	Audio.play_music("bailarina")
+	Audio.play_music("bailarina", 1.0)
 	_start.call_deferred()
 
 
