@@ -7,10 +7,19 @@ signal finished(ok: bool)
 var _code: Array = []
 var _digits := [0, 0, 0, 0]
 var _sel := 0
-var _labels: Array[Label] = []
-var _frames: Array[Panel] = []
+var _numeros: Array[TextureRect] = []
+var _frames: Array[TextureRect] = []
 var _msg: Label
-var _box: Panel
+var _box: TextureRect
+var _seta_cima: TextureRect
+var _seta_baixo: TextureRect
+
+const FUNDO := preload("res://art/ui/cofre_fundo.png")
+const DIGITO := preload("res://art/ui/cofre_digito.png")
+const DIGITO_SEL := preload("res://art/ui/cofre_digito_sel.png")
+const SETA := preload("res://art/ui/cofre_seta.png")
+const NUMEROS := preload("res://art/ui/cofre_numeros.png") # tira com 0 a 9, 20x28 cada
+const CREME := Color(0.92, 0.86, 0.68)
 
 
 static func open(parent: Node, code: Array) -> bool:
@@ -29,65 +38,61 @@ func _ready() -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(dim)
 
-	_box = Panel.new()
+	_box = TextureRect.new()
+	_box.texture = FUNDO
 	_box.position = Vector2(190, 95)
-	_box.size = Vector2(260, 160)
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.12, 0.08, 0.07)
-	sb.border_color = Color(0.5, 0.4, 0.25)
-	sb.set_border_width_all(2)
-	_box.add_theme_stylebox_override("panel", sb)
 	add_child(_box)
 
-	var title := Label.new()
-	title.text = "CAIXA TRANCADA"
-	title.position = Vector2(0, 8)
-	title.size = Vector2(260, 20)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 14)
+	var title := _label("CAIXA TRANCADA", Vector2(0, 14), Vector2(260, 20), 14, CREME)
+	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.7))
 	_box.add_child(title)
 
 	for i in 4:
-		var f := Panel.new()
-		f.position = Vector2(42 + i * 46, 42)
-		f.size = Vector2(38, 50)
+		var f := TextureRect.new()
+		f.position = Vector2(42 + i * 46, 52)
 		_box.add_child(f)
 		_frames.append(f)
-		var l := Label.new()
-		l.size = Vector2(38, 50)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		l.add_theme_font_size_override("font_size", 28)
-		f.add_child(l)
-		_labels.append(l)
+		var n := TextureRect.new()
+		n.position = Vector2(9, 15)
+		n.texture = AtlasTexture.new()
+		n.texture.atlas = NUMEROS
+		f.add_child(n)
+		_numeros.append(n)
 
-	_msg = Label.new()
-	_msg.position = Vector2(0, 100)
-	_msg.size = Vector2(260, 16)
-	_msg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_msg.add_theme_font_size_override("font_size", 11)
-	_msg.add_theme_color_override("font_color", Color(1, 0.5, 0.5))
+	_seta_cima = TextureRect.new()
+	_seta_cima.texture = SETA
+	_box.add_child(_seta_cima)
+	_seta_baixo = TextureRect.new()
+	_seta_baixo.texture = SETA
+	_seta_baixo.flip_v = true
+	_box.add_child(_seta_baixo)
+
+	_msg = _label("", Vector2(0, 128), Vector2(260, 14), 11, Color(1, 0.5, 0.5))
 	_box.add_child(_msg)
 
-	var hint := Label.new()
-	hint.text = "Setas: escolher e mudar   E: confirmar   Esc: sair"
-	hint.position = Vector2(0, 132)
-	hint.size = Vector2(260, 16)
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.add_theme_font_size_override("font_size", 9)
-	hint.add_theme_color_override("font_color", Color(0.75, 0.7, 0.6))
-	_box.add_child(hint)
+	var hint := _label("Setas: escolher e mudar   E: confirmar   Esc: sair", Vector2(190, 262), Vector2(260, 14), 9, Color(0.75, 0.7, 0.6))
+	add_child(hint)
 	_update()
+
+
+func _label(texto: String, pos: Vector2, tam: Vector2, fonte: int, cor: Color) -> Label:
+	var l := Label.new()
+	l.text = texto
+	l.position = pos
+	l.size = tam
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", fonte)
+	l.add_theme_color_override("font_color", cor)
+	return l
 
 
 func _update() -> void:
 	for i in 4:
-		_labels[i].text = str(_digits[i])
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = Color(0.05, 0.03, 0.03)
-		sb.border_color = Color(0.95, 0.8, 0.4) if i == _sel else Color(0.35, 0.3, 0.25)
-		sb.set_border_width_all(2)
-		_frames[i].add_theme_stylebox_override("panel", sb)
+		_numeros[i].texture.region = Rect2(_digits[i] * 20, 0, 20, 28)
+		_frames[i].texture = DIGITO_SEL if i == _sel else DIGITO
+	var x := 42 + _sel * 46 + 12
+	_seta_cima.position = Vector2(x, 39)
+	_seta_baixo.position = Vector2(x, 113)
 
 
 func _input(event: InputEvent) -> void:
