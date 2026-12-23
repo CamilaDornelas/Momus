@@ -38,7 +38,7 @@ func _cena_momus() -> void:
 	tw.tween_property(luz, "color", Color(0.16, 0.1, 0.14), 1.2)
 	await tw.finished
 	await Dialogue.say(["(As luzes se apagam. Uma música começa.)"])
-	Audio.play_music("momus")
+	Audio.play_music("momus", 1.5)
 	momus.modulate.a = 0.0
 	momus.show()
 	$Luzes/Lamparina2.base_energy = 1.6
@@ -57,6 +57,7 @@ func _cena_momus() -> void:
 		"(Aplausos. Mas não há ninguém na plateia.)",
 		"Momus: Seja bem-vinda.",
 	])
+	Audio.stop_music(2.0) # a música do Momus some junto com ele
 	var tw3 := create_tween()
 	tw3.tween_property(momus, "modulate:a", 0.0, 0.6)
 	tw3.parallel().tween_property(luz, "color", luz_base, 1.5)
@@ -66,7 +67,7 @@ func _cena_momus() -> void:
 	await Dialogue.say(["Sara: Isso não teve graça nenhuma. Eu vou embora."])
 	Game.set_flag("viu_momus")
 	Game.set_objective("Sair do circo pelo portão de entrada.")
-	Audio.play_music("circo")
+	Audio.play_music("circo", 4.0)
 	Game.unlock()
 
 
@@ -108,7 +109,7 @@ func _cena_passagem() -> void:
 		"(Lá dentro, uma criança está sentada no chão.)",
 		"Criança: Você também veio brincar?",
 		"Sara: Qual é o seu nome?",
-		"(Silêncio. A criança continua sorrindo.)",
+		"(Silêncio. A criança continua parada.)",
 		"(Atrás dela, um corredor que leva a outra sala do circo.)",
 	])
 	await cena.fechar()

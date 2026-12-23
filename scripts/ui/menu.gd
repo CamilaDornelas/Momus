@@ -7,6 +7,7 @@ const FIRST_ROOM := "res://scenes/salas/lado_de_fora.tscn"
 @export var animar_fundo := true
 
 const COMO_JOGAR := """ANDAR: W A S D ou setas
+ESCOLHER / RESPONDER: setas ou W A S D
 INTERAGIR / AVANÇAR DIÁLOGO: E, Espaço ou Enter
 PAUSAR: Esc
 
@@ -14,10 +15,9 @@ Explore o circo e examine tudo o que puder.
 Quando aparecer o balão [E] sobre a Sara, dá para interagir.
 Junte pistas para resolver os enigmas.
 
-Na dança da Bailarina, repita a sequência de setas.
+Nos desafios, siga as instruções que aparecem na tela.
 Cada erro diminui a AUTOESTIMA da Sara.
 Se ela chegar a zero... Momus vence."""
-
 
 @onready var _buttons: VBoxContainer = $Botoes
 @onready var _panel: PanelContainer = $Painel
@@ -31,7 +31,7 @@ func _ready() -> void:
 	Game.reset_lock()
 	Atmosfera.set_enabled(true)
 	Atmosfera.set_dust(true)
-	Audio.play_music("menu")
+	Audio.play_music("menu", 1.0)
 	$Botoes/Jogar.pressed.connect(_on_play)
 	$Botoes/ComoJogar.pressed.connect(func(): _show_panel(COMO_JOGAR))
 	$Botoes/Opcoes.pressed.connect(_show_options)
