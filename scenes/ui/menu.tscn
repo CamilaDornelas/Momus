@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://dr83n7aja2a10" path="res://art/ui/capa_menu.png" id="4_capamenu"]
 [ext_resource type="Script" uid="uid://cj0y1sd84iftd" path="res://scripts/ui/botao_menu.gd" id="5_botao"]
 [ext_resource type="FontFile" uid="uid://daqms6ti8yk5g" path="res://fonts/IMFeENsc28P.ttf" id="6_fellsc"]
-[ext_resource type="FontFile" uid="uid://hnh1ajght5ub" path="res://fonts/IMFeENit28P.ttf" id="7_fellit"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_somar"]
 blend_mode = 1
@@ -54,6 +53,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1")
 
 [node name="Fundo" type="ColorRect" parent="." unique_id=1338265940]
@@ -127,23 +128,12 @@ theme_override_font_sizes/font_size = 14
 text = "O  C I R C O"
 horizontal_alignment = 1
 
-[node name="Frase" type="Label" parent="." unique_id=796964244]
-layout_mode = 0
-offset_left = 78.0
-offset_top = 134.0
-offset_right = 345.0
-offset_bottom = 150.0
-theme_override_colors/font_color = Color(0.725, 0.647, 0.541, 1)
-theme_override_fonts/font = ExtResource("7_fellit")
-theme_override_font_sizes/font_size = 11
-text = "Onde todos podem sorrir."
-
 [node name="Botoes" type="VBoxContainer" parent="." unique_id=528855236]
 layout_mode = 0
 offset_left = 76.0
-offset_top = 168.0
+offset_top = 143.0
 offset_right = 236.0
-offset_bottom = 300.0
+offset_bottom = 285.0
 theme_override_constants/separation = 9
 
 [node name="Jogar" type="Button" parent="Botoes" unique_id=1581466119]
