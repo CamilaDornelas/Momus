@@ -157,7 +157,7 @@ size = Vector2(22, 10)
 show_placeholder = false
 hint_offset = Vector2(0, -70)
 lines = PackedStringArray("(Um manequim com um figurino.)")
-lines_after = PackedStringArray("(O manequim agora está virado para você.)")
+lines_after = PackedStringArray("(Manequim envelhecido.)")
 
 [node name="Sprite2D" type="Sprite2D" parent="Objetos/Manequim" unique_id=165545968]
 texture = ExtResource("15")
